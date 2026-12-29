@@ -1,0 +1,27 @@
+---
+import Base from '@/site/Base.astro';
+import Mascot from '@/site/Mascot.astro';
+import { langPaths, type Lang } from '@/site/i18n';
+import { tools } from '@/site/tools';
+import Tool from '@/tools/__ID__/Tool.svelte';
+
+export const getStaticPaths = langPaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { name, does } = tools['__ID__'];
+---
+<Base {lang} tool="__ID__" page="__ID__/" title={`${name} | Peeklets`} description={does[lang]}>
+  <div class="wrap hero">
+    <h1>{does[lang]}</h1>
+    <div class="peek"><Mascot id="__ID__" /></div>
+  </div>
+  <div class="segments"></div>
+  <div class="paper stage" data-tool="__ID__"><div class="wrap"><Tool client:load {lang} /></div></div>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(24px, 4vw, 48px); text-align: center; }
+  h1 { max-width: 24ch; margin-inline: auto; font-size: clamp(30px, 4vw, 48px); }
+  .peek { width: 116px; margin: 16px auto 0; }
+  .stage { padding-block: 32px 64px; }
+</style>

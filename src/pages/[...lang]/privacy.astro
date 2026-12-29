@@ -1,0 +1,25 @@
+---
+import Base from '@/site/Base.astro';
+import { langPaths, type Lang } from '@/site/i18n';
+import { privacy } from '@/site/privacy';
+
+export const getStaticPaths = langPaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = privacy[lang];
+---
+<Base {lang} page="privacy/" title={`${t.h1} | Peeklets`} description={t.description}>
+  <div class="wrap page">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    {t.sections.map(([title, body]) => <section><h2>{title}</h2><p>{body}</p></section>)}
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: clamp(28px, 5vw, 64px) 80px; }
+  .lead { margin: 14px 0 20px; }
+  section { padding-block: 24px; border-top: 1px solid var(--line); }
+  h2 { font-size: 24px; }
+  section p { max-width: 74ch; margin-top: 8px; color: var(--muted); }
+</style>

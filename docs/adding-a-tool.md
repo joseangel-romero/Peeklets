@@ -1,0 +1,67 @@
+# Adding a tool
+
+Peeklets is a single website. Each tool is a module with its own address, `/<id>/`, and uses the shared pieces.
+
+## Steps
+
+1. Read the brief in `docs/tools/<id>.md`.
+2. Create the module from the template:
+
+   ```bash
+   npm run new puff
+   npm run dev
+   ```
+
+   This creates `src/tools/puff/Tool.svelte` and the page `src/pages/[...lang]/puff.astro`.
+3. Build the tool in `src/tools/<id>/`. Logic goes in separate `.ts` files, with its tests in `src/tools/<id>/tests/`.
+4. Add browser tests in `e2e/<id>.spec.ts`.
+5. To launch it, set `ready: true` in `src/site/tools.ts`. The home page wakes its mascot and links to it. Until then its page can be visited, but it is not linked, listed in the sitemap or indexed.
+6. Update its status in the README and delete its brief.
+
+A tool that is not planned yet also needs an entry in `src/site/tools.ts`, a mascot in `src/site/mascots.ts` and its colour in `src/site/mascots.css`.
+
+## Where things go
+
+| Folder | Contents | May import from |
+| --- | --- | --- |
+| `src/tools/<id>/` | Everything specific to one tool | `ui`, `lib`, `site` |
+| `src/ui/` | Shared components and styles: buttons, icons, menus | `lib` |
+| `src/lib/` | Shared logic without interface: file readers, background jobs | Nothing |
+| `src/site/` | Page layout, languages, mascots and the tool registry | `ui`, `lib` |
+| `src/pages/` | Routes. They only assemble components | Everything |
+
+**A tool never imports from another tool.** A test enforces this and the table above. If two tools need the same code, move it to `ui` or `lib`.
+
+Available for reuse:
+
+- `lib/files.ts`: reads text, PDF and Word files, and downloads files.
+- `lib/latest-job.ts`: runs jobs in a Web Worker, with cancellation and a time limit.
+- `ui/Icon.svelte`, `ui/Menu.svelte` and the classes in `ui/global.css`: `.btn`, `.btn.line`, `.btn.primary`, `.btn.icon`, `.seg`, `.check`.
+
+## Requirements
+
+- One tool, one task.
+- It runs in the browser, with no account and no uploads. The Content Security Policy in `astro.config.mjs` blocks connections to other servers and must not be relaxed.
+- An example button shows a result without needing a file.
+- The interface is available in English, Spanish and French. A missing translation fails the type check.
+- Code, comments, tests, commit messages and documentation are written in English.
+- It supports light and dark themes, keyboard use, and screens from 360 px wide.
+- Large libraries are loaded with `import()` when needed, not when the page opens.
+- Browser storage keys start with `peeklets:<id>:`.
+- If it uses WebAssembly, its page passes `wasm` to `Base`. Other pages are not affected.
+- Offline use is automatic: each visitor stores only the sections they open.
+- If it stores new data, describe it in `src/site/privacy.ts`.
+
+## Mascots
+
+Mascots are drawn in `src/site/mascots.ts` and animated in `src/site/mascots.css`.
+
+| Mood | When |
+| --- | --- |
+| `idle` | Waiting |
+| `work` | A task is running |
+| `done` | The task finished |
+| `oops` | Something failed |
+| `sleep` | The tool is not available yet |
+
+Change it with the `data-mood` attribute of the `svg`. The mascot accompanies the written message and never replaces it.

@@ -1,0 +1,143 @@
+# Peeklets
+
+[![Licence: GPL v3](https://img.shields.io/badge/licence-GPL--3.0-blue.svg)](LICENSE)
+
+Peeklets is a website of small tools for everyday files. Each tool does a single thing and runs entirely in the browser: files are processed on the user's device, no account is required, and nothing is uploaded.
+
+**Website:** <https://joseangel-romero.github.io/Peeklets/>
+
+![The Peeklets home page, with nine mascots peeking over a coloured bar](public/og/home.png)
+
+## Contents
+
+- [Tools](#tools)
+- [Privacy and security](#privacy-and-security)
+- [Development](#development)
+- [Architecture](#architecture)
+- [Adding a tool](#adding-a-tool)
+- [Deployment](#deployment)
+- [Contributing](#contributing)
+- [Licence](#licence)
+
+## Tools
+
+| Tool | Purpose | Status |
+| --- | --- | --- |
+| Diffalyze | Compares texts, images, PDF and Word documents | Available |
+| [Puff](docs/tools/puff.md) | Shrinks, converts and cleans images | Planned |
+| [Blot](docs/tools/blot.md) | Hides personal data in texts, screenshots and PDFs | Planned |
+| [Sheaf](docs/tools/sheaf.md) | Joins, splits, sorts and rotates PDF pages | Planned |
+| [Comb](docs/tools/comb.md) | Repairs CSV files | Planned |
+| [Braces](docs/tools/braces.md) | Tidies, checks and converts JSON | Planned |
+| [Hoot](docs/tools/hoot.md) | Finds a meeting time across countries | Planned |
+| [Quirk](docs/tools/quirk.md) | Creates and reads QR codes | Planned |
+| [Squawk](docs/tools/squawk.md) | Turns audio into text | Planned |
+
+The home page suggests the right tool for what the user has at hand, or for a file dropped on the page. Only the name and type of the file are checked.
+
+The site is available in English, Spanish and French, in light and dark themes, and works offline for the sections already visited.
+
+### Diffalyze
+
+- Side-by-side and unified views, with changes highlighted by word or character.
+- Detection of moved lines, and options to ignore whitespace, letter case, blank lines or a pattern.
+- Merging, line editing, undo and redo, search and syntax highlighting.
+- Image comparison with slider, overlay, pixel difference and side-by-side modes.
+- Share links that contain both texts, and export to `.patch`, HTML and PDF.
+
+| Item | Limit |
+| --- | --- |
+| File size | 25 MB for text and documents |
+| Image size | 25 megapixels |
+| Share link | 32,000 characters |
+| History | 30 most recent comparisons |
+
+Scanned PDFs without selectable text and legacy `.doc` files are not supported. Document comparison covers text only.
+
+## Privacy and security
+
+- Files are not uploaded. A Content Security Policy restricts every page to its own origin.
+- There are no cookies, analytics or third-party requests.
+- Settings and history are kept in the browser. History can be disabled or deleted.
+- Share links carry the content in the URL fragment, which browsers do not send to the server. Anyone with the link can read it.
+
+## Development
+
+Requires Node.js 22.23.4 or later.
+
+```bash
+git clone https://github.com/joseangel-romero/Peeklets.git
+cd Peeklets
+npm install
+npm run dev
+```
+
+The development server runs at `http://localhost:4321/Peeklets/`.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run new <id>` | Add a tool from the template |
+| `npm run check` | Check types and components |
+| `npm test` | Run the unit tests |
+| `npm run build` | Build the site into `dist/` |
+| `npm run preview` | Serve the built site |
+| `npm run test:e2e` | Run the browser tests against the built site |
+
+The browser tests need a built site (`npm run build`) and three browsers, installed once with `npx playwright install chromium firefox webkit`. They use port 4321, so stop the development server first.
+
+## Architecture
+
+Peeklets is a single static site generated with [Astro](https://astro.build). The tools are [Svelte](https://svelte.dev) components written in TypeScript, and heavy work runs in Web Workers. Each page downloads only the code it uses, so adding a tool does not slow down the others.
+
+| Path | Contents |
+| --- | --- |
+| `src/pages/` | Routes; they only assemble components |
+| `src/tools/<id>/` | Everything specific to one tool |
+| `src/ui/` | Shared components and styles |
+| `src/lib/` | Shared logic: file readers and background jobs |
+| `src/site/` | Page layout, languages, mascots and the tool registry |
+| `src/home/` | Home page |
+| `integrations/` | Offline support, third-party notices and PDF character maps |
+| `templates/tool/` | Template used by `npm run new` |
+| `docs/` | Development guide and a brief for each planned tool |
+| `tests/`, `e2e/` | Unit and browser tests; each tool keeps its own unit tests |
+
+A tool never imports from another tool, and a test enforces it. Code needed by two tools moves to `src/ui/` or `src/lib/`.
+
+## Adding a tool
+
+`npm run new <id>` creates a planned tool from the template, and `ready: true` in `src/site/tools.ts` launches it.
+
+The [development guide](docs/adding-a-tool.md) explains each step, the shared pieces and the requirements every tool must meet.
+
+## Deployment
+
+Every push to `main` runs the checks and tests, builds the site and publishes it to GitHub Pages. This requires **Settings > Pages > Source** to be set to **GitHub Actions**.
+
+Canonical links and the sitemap use the address configured in GitHub Pages, so a custom domain needs no code changes. For any other host, set the address when building:
+
+```bash
+SITE_URL=https://example.com BASE_PATH=/ npm run build
+```
+
+## Contributing
+
+Report problems and propose changes through [GitHub Issues](https://github.com/joseangel-romero/Peeklets/issues). For a new tool, open an issue before writing code.
+
+Before opening a pull request, run:
+
+```bash
+npm run check
+npm test
+npm run build
+npm run test:e2e
+```
+
+Tools must work without a server, an account or third-party requests. The interface is translated into every language of the site; code, comments and documentation are written in English.
+
+## Licence
+
+Peeklets is distributed under the [GNU General Public License v3.0](LICENSE).
+
+It relies on [highlight.js](https://highlightjs.org), [PDF.js](https://mozilla.github.io/pdf.js/), [Mammoth](https://github.com/mwilliamson/mammoth.js) and [pixelmatch](https://github.com/mapbox/pixelmatch), and uses the Mona Sans and JetBrains Mono typefaces. Each is subject to its own licence; the build collects the full notices in `licenses.txt`.

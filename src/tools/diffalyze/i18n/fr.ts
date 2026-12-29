@@ -1,0 +1,85 @@
+import type { Dict } from './en';
+
+const fr: Dict = {
+  nav: { text: 'Texte', images: 'Images', documents: 'Documents', menu: 'Outils' },
+  pages: {
+    text: {
+      title: 'Comparer des textes en ligne : gratuit et privé | Diffalyze',
+      description: 'Collez deux textes ou déposez deux fichiers et voyez toutes les différences côte à côte. Gratuit, sans compte, et rien ne quitte votre navigateur.',
+      h1: 'Comparez deux textes',
+      lead: 'Tout se passe dans votre navigateur. Rien n’est envoyé.',
+    },
+    images: {
+      title: 'Comparer deux images en ligne et voir les différences | Diffalyze',
+      description: 'Superposez deux images, faites glisser un séparateur ou mettez en évidence chaque pixel modifié. Gratuit et traité sur votre appareil.',
+      h1: 'Comparez deux images',
+      lead: 'Vos images restent sur votre appareil.',
+    },
+    documents: {
+      title: 'Comparer des documents PDF et Word en ligne | Diffalyze',
+      description: 'Trouvez les changements de texte entre deux versions d’un PDF ou d’un document Word, ou entre un PDF et un Word. Gratuit et privé.',
+      h1: 'Comparez des fichiers PDF et Word',
+      lead: 'Voyez ce qui a changé dans le texte. Les fichiers sont lus sur votre appareil.',
+    },
+  },
+  app: {
+    original: 'Original', changed: 'Modifié',
+    placeholderA: 'Collez, écrivez ou déposez un fichier', placeholderB: 'Collez, écrivez ou déposez un fichier',
+    docPlaceholderA: 'Déposez un PDF ou un Word', docPlaceholderB: 'Déposez un PDF ou un Word',
+    open: 'Ouvrir un fichier', clear: 'Vider', swap: 'Inverser les côtés', compare: 'Comparer', example: 'Essayer un exemple', startOver: 'Recommencer',
+    edit: 'Modifier', split: 'Côte à côte', unified: 'Unifiée', view: 'Affichage',
+    options: 'Options', precision: 'Surligner les changements par', smart: 'Intelligent', word: 'Mot', char: 'Caractère',
+    ignore: 'Ignorer', whitespace: 'Espaces', case: 'Majuscules et minuscules', blankLines: 'Lignes vides',
+    pattern: 'Texte correspondant à un motif', patternHint: 'Expression régulière, par exemple \\d{2}:\\d{2}', patternInvalid: 'Cette expression régulière n’est pas valide ; elle n’est pas appliquée.',
+    display: 'Présentation', wrap: 'Renvoyer les longues lignes', collapse: 'Masquer les lignes inchangées', language: 'Coloration syntaxique', auto: 'Détecter automatiquement', plain: 'Aucune',
+    export: 'Exporter', copyLink: 'Copier le lien de partage', copyPatch: 'Copier en tant que patch', downloadPatch: 'Télécharger .patch', downloadHtml: 'Télécharger en HTML', print: 'Imprimer ou enregistrer en PDF',
+    copyA: 'Copier le texte original', copyB: 'Copier le texte modifié', downloadB: 'Télécharger le texte modifié',
+    history: 'Historique', historyEmpty: 'Vos comparaisons apparaîtront ici. Elles sont enregistrées uniquement dans ce navigateur.',
+    historyKeep: 'Enregistrer mes comparaisons dans ce navigateur', historyClear: 'Tout supprimer', historyDelete: 'Supprimer', close: 'Fermer', untitled: 'Sans titre',
+    prev: 'Changement précédent', next: 'Changement suivant', search: 'Rechercher dans la comparaison', noHits: 'Aucun résultat',
+    undo: 'Annuler', redo: 'Rétablir', toRight: 'Copier ce changement vers la droite', toLeft: 'Copier ce changement vers la gauche',
+    editLine: 'Double-cliquez pour modifier cette ligne', editing: 'Modifier la ligne. Entrée enregistre, Échap annule.',
+    showLines: 'Afficher {n} lignes inchangées', movedTo: 'Déplacée à la ligne {n}', movedFrom: 'Déplacée depuis la ligne {n}',
+    added: 'ajoutées', removed: 'supprimées', modified: 'modifiées', moved: 'déplacées',
+    identical: 'Les deux textes sont identiques.', equalIgnoring: 'Aucune différence avec les options d’exclusion actuelles.', onlyEol: 'Le texte est identique. Seules les fins de ligne diffèrent (Windows et Unix).',
+    working: 'Comparaison…', reading: 'Lecture du fichier…',
+    copied: 'Copié', linkCopied: 'Lien copié. Il contient les deux textes : ne le partagez qu’avec des personnes autorisées à les lire.', linkTooLong: 'Cette comparaison est trop longue pour un lien. Exportez-la en HTML.', copyFailed: 'Le navigateur a bloqué l’accès au presse-papiers.',
+    badLink: 'Ce lien est incomplet ou endommagé. Demandez qu’on vous le renvoie.',
+    timeout: 'La comparaison a pris trop de temps et a été arrêtée. Essayez un motif plus simple ou des textes plus courts.', failed: 'La comparaison a échoué. Rechargez la page et réessayez.',
+    fileErrors: { tooLarge: '{name} dépasse 25 Mo.', binary: '{name} n’est pas un fichier texte. Vous pouvez ouvrir du texte, du code, des PDF et des .docx.', noText: 'Aucun texte trouvé dans {name}. Il s’agit peut-être d’un scan.', unreadable: 'Impossible de lire {name}. Il est peut-être endommagé ou protégé par un mot de passe.' },
+    large: 'Aperçu des premières lignes. Ce texte est trop long pour être modifié ici ; après la comparaison, double-cliquez sur une ligne pour la changer.',
+    needBoth: 'Ajoutez du texte d’au moins un côté pour comparer.', lineCount: '{n} lignes', lineCountOne: '1 ligne',
+  },
+  image: {
+    original: 'Originale', changed: 'Modifiée', drop: 'Déposez ou collez une image', choose: 'Choisir un fichier', replace: 'Remplacer',
+    slider: 'Séparateur', overlay: 'Superposition', difference: 'Différence', side: 'Côte à côte', view: 'Affichage',
+    position: 'Position du séparateur', opacity: 'Opacité de l’image modifiée', tolerance: 'Tolérance', zoomFit: 'Ajuster', zoomFull: 'Taille réelle', zoom: 'Zoom',
+    result: '{p} % des pixels diffèrent', same: 'Les images sont identiques.', sameTolerance: 'Aucune différence avec cette tolérance.', sizes: 'Les dimensions diffèrent : {a} et {b}. Les images sont alignées en haut à gauche.',
+    example: 'Essayer un exemple', startOver: 'Recommencer', swap: 'Inverser les côtés', download: 'Télécharger la différence', error: 'Impossible d’ouvrir {name} comme image.', tooLarge: '{name} contient trop de pixels pour être comparée dans le navigateur (limite : 25 mégapixels).', working: 'Comparaison…',
+  },
+  featuresTitle: 'Chaque détail, bien visible',
+  features: [
+    { id: 'smart', title: 'À la lettre près', body: 'Le mot entier s’il a été remplacé, seulement les lettres s’il a été retouché.' },
+    { id: 'moved', title: 'Déplacer n’est pas supprimer', body: 'Les lignes qui ont seulement changé de place indiquent où elles sont allées.' },
+    { id: 'ignore', title: 'Moins de bruit', body: 'Ignorez les espaces, la casse ou des motifs comme les heures.' },
+  ],
+  faqTitle: 'Questions',
+  faq: {
+    text: [
+      ['Est-ce gratuit ?', 'Oui. Toutes les fonctions sont gratuites, sans compte. Le code est libre.'],
+      ['Mon texte est-il envoyé ?', 'Non. La comparaison se fait dans votre navigateur et continue de fonctionner hors connexion une fois la page chargée.'],
+      ['Puis-je fusionner et modifier le résultat ?', 'Oui. Dans la vue côte à côte, les flèches copient un changement de l’autre côté. Dans toutes les vues, un double-clic sur une ligne permet de la modifier. Alt+↑ et Alt+↓ passent d’un changement à l’autre.'],
+      ['Comment les liens fonctionnent-ils sans serveur ?', 'Les deux textes sont compressés dans le lien lui-même, après le signe #. Les navigateurs n’envoient pas cette partie aux sites. Toute personne qui a le lien peut lire les textes.'],
+    ],
+    images: [
+      ['Quels formats puis-je utiliser ?', 'Toute image que votre navigateur sait afficher, dont PNG, JPEG, WebP, AVIF, GIF et SVG.'],
+      ['À quoi sert la tolérance ?', 'Elle définit à quel point deux pixels doivent différer pour compter. Augmentez-la pour ignorer le bruit de compression des JPEG.'],
+    ],
+    documents: [
+      ['Qu’est-ce qui est comparé exactement ?', 'Seulement le texte. Les images, la mise en forme et les commentaires ne le sont pas. Les lignes coupées par la mise en page sont réunies en paragraphes.'],
+      ['Puis-je comparer un PDF scanné ?', 'Pas encore. Un scan est une photo du texte, et Diffalyze a besoin d’un PDF dont le texte est sélectionnable.'],
+      ['Les fichiers .doc fonctionnent-ils ?', 'Non. Enregistrez-les d’abord en .docx dans Word, Pages, LibreOffice ou Google Docs.'],
+    ],
+  },
+};
+export default fr;

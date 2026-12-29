@@ -1,0 +1,38 @@
+---
+/** A small real comparison, computed at build time with the same engine as the tool. */
+import { DEFAULT_OPTIONS, diffTexts, splitLines } from '../lib/diff';
+import { segments } from '../lib/segments';
+import { fill, type Dict } from '../i18n';
+
+interface Props { id: string; t: Dict['app'] }
+const { id, t } = Astro.props;
+const samples: Record<string, { a: string; b: string; ignorePattern?: string }> = {
+  smart: { a: 'Hello Anna,\nthe parcels arrive\non Monday.', b: 'Hello Anna,\nthe parcel arrives\non Friday.' },
+  moved: { a: 'Preheat the oven\nWhisk the eggs\nMelt the butter\nAdd sugar', b: 'Whisk the eggs\nMelt the butter\nPreheat the oven\nAdd sugar' },
+  ignore: { a: '09:14 Build started\n09:15 Linting\n09:16 42 tests passed\n09:18 Deployed', b: '17:50 Build started\n17:51 Linting\n17:52 43 tests passed\n17:55 Deployed', ignorePattern: '\\d{2}:\\d{2}' },
+};
+const { a, b, ignorePattern = '' } = samples[id];
+const linesA = splitLines(a);
+const linesB = splitLines(b);
+const lines = diffTexts(a, b, { ...DEFAULT_OPTIONS, ignorePattern }).rows.flatMap((r) => {
+  const note = (text: string) => (r.moved === undefined ? '' : fill(text, { n: r.moved + 1 }));
+  const del = { type: 'del', sign: '−', parts: segments(linesA[r.a] ?? '', [], r.ra), note: note(t.movedTo) };
+  const ins = { type: 'ins', sign: '+', parts: segments(linesB[r.b] ?? '', [], r.rb), note: note(t.movedFrom) };
+  if (r.t === 'eq') return [{ type: 'eq', sign: ' ', parts: segments(linesB[r.b]), note: '' }];
+  return r.t === 'mod' ? [del, ins] : [r.t === 'del' ? del : ins];
+});
+---
+<div class="sample" lang="en">
+  {lines.map((l) => <div class={l.type}><i>{l.sign}</i><span>{l.parts.map((p) => (p.cls ? <mark>{p.text}</mark> : p.text))}</span>{l.note && <small>{l.note}</small>}</div>)}
+</div>
+
+<style>
+  .sample { display: flex; flex-direction: column; justify-content: center; min-height: 190px; padding: 12px 0; border: 1px solid var(--line-strong); border-width: 1px 0 5px 5px; border-color: var(--line-strong) transparent var(--edge) var(--edge); border-radius: 8px 0 0 8px; background: var(--bg); font: 13px/27px var(--mono); font-variant-ligatures: none; }
+  .sample div { display: flex; gap: 10px; padding: 0 16px; }
+  i { flex: none; width: 1ch; font-style: normal; color: var(--muted); }
+  span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .del { background: var(--del-bg); } .ins { background: var(--ins-bg); }
+  mark { color: inherit; border-radius: 4px; padding-block: 2px; }
+  .del mark { background: var(--del-mark); } .ins mark { background: var(--ins-mark); }
+  small { margin-left: auto; font: 500 13px/27px var(--sans); color: var(--muted); white-space: nowrap; }
+</style>

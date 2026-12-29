@@ -1,0 +1,42 @@
+{
+  "name": "peeklets",
+  "version": "0.1.0",
+  "description": "Small private tools for everyday files, running entirely in the browser",
+  "homepage": "https://joseangel-romero.github.io/Peeklets/",
+  "repository": "github:joseangel-romero/Peeklets",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "new": "node scripts/new.mjs",
+    "check": "astro check && svelte-check",
+    "test": "vitest run",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/svelte": "^9.1.7",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "astro": "^7.5.4",
+    "highlight.js": "^11.13.0",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "pixelmatch": "^8.0.0",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.0.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

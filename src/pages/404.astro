@@ -1,0 +1,19 @@
+---
+import Base from '@/site/Base.astro';
+import Mascot from '@/site/Mascot.astro';
+import { LANGS, pagePath, withBase } from '@/site/i18n';
+import { texts as t } from '@/home/texts';
+---
+<Base lang="en" title="Page not found | Peeklets" noindex>
+  <div class="wrap lost"><div class="peek"><Mascot id="blot" mood="oops" /></div></div>
+  <div class="segments"></div>
+  <div class="wrap list">
+    {LANGS.map((l) => <section lang={l}><h1>{t.lostTitle[l]}</h1><a class="btn line" href={withBase(pagePath(l))}>{t.lostBack[l]}</a></section>)}
+  </div>
+</Base>
+
+<style>
+  .lost { padding-top: 48px; } .peek { width: 180px; margin-inline: auto; }
+  .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px; padding-block: 48px 80px; }
+  h1 { margin-bottom: 16px; font-size: 26px; }
+</style>

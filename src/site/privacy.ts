@@ -1,0 +1,42 @@
+import type { Lang } from './i18n';
+
+interface Privacy { h1: string; description: string; lead: string; sections: [string, string][] }
+
+export const privacy: Record<Lang, Privacy> = {
+  en: {
+    description: 'How Peeklets handles your text, files and images: on your device, with no accounts, cookies or analytics.',
+    h1: 'Privacy',
+    lead: 'Peeklets has no server that receives your content.',
+    sections: [
+      ['Your content', 'Texts, documents and images are processed in your browser. They are not sent to Peeklets or to anyone else.'],
+      ['What is stored', 'Your settings and your comparison history, including text read from documents, are saved in this browser so you can come back to them. You can turn the history off or delete it from the History panel. Images are never saved.'],
+      ['Share links', 'A share link contains both texts. They sit after the # sign, a part of the address that browsers do not send to the server. Anyone who receives the link can read them, and it may stay in browser history or chat logs.'],
+      ['Cookies and analytics', 'Peeklets uses neither, and loads no third-party scripts or fonts.'],
+      ['Hosting', 'The site is served by GitHub Pages. Like any web host, GitHub receives your IP address when you load a page.'],
+    ],
+  },
+  es: {
+    description: 'Cómo trata Peeklets tus textos, archivos e imágenes: en tu dispositivo, sin cuentas, cookies ni analítica.',
+    h1: 'Privacidad',
+    lead: 'Peeklets no tiene ningún servidor que reciba tu contenido.',
+    sections: [
+      ['Tu contenido', 'Los textos, documentos e imágenes se procesan en tu navegador. No se envían a Peeklets ni a nadie más.'],
+      ['Lo que se guarda', 'Tus ajustes y el historial de comparaciones, incluido el texto leído de documentos, se guardan en este navegador para que puedas volver a ellos. Puedes desactivar o borrar el historial desde el panel Historial. Las imágenes nunca se guardan.'],
+      ['Enlaces para compartir', 'Un enlace contiene los dos textos. Van después del signo #, una parte de la dirección que los navegadores no envían al servidor. Quien reciba el enlace puede leerlos, y puede quedar en historiales de navegación o de chat.'],
+      ['Cookies y analítica', 'Peeklets no usa ninguna de las dos, ni carga scripts o fuentes de terceros.'],
+      ['Alojamiento', 'La web se sirve desde GitHub Pages. Como cualquier alojamiento web, GitHub recibe tu dirección IP al cargar una página.'],
+    ],
+  },
+  fr: {
+    description: 'Comment Peeklets traite vos textes, fichiers et images : sur votre appareil, sans compte, cookies ni mesure d’audience.',
+    h1: 'Confidentialité',
+    lead: 'Peeklets n’a aucun serveur qui reçoive vos contenus.',
+    sections: [
+      ['Vos contenus', 'Les textes, documents et images sont traités dans votre navigateur. Ils ne sont envoyés ni à Peeklets ni à qui que ce soit.'],
+      ['Ce qui est enregistré', 'Vos réglages et l’historique de vos comparaisons, y compris le texte lu dans les documents, sont enregistrés dans ce navigateur pour que vous puissiez y revenir. Vous pouvez désactiver ou supprimer l’historique depuis le panneau Historique. Les images ne sont jamais enregistrées.'],
+      ['Liens de partage', 'Un lien de partage contient les deux textes. Ils se trouvent après le signe #, une partie de l’adresse que les navigateurs n’envoient pas au serveur. Toute personne qui reçoit le lien peut les lire, et il peut rester dans un historique de navigation ou de messagerie.'],
+      ['Cookies et mesure d’audience', 'Peeklets n’utilise ni l’un ni l’autre, et ne charge aucun script ni police de tiers.'],
+      ['Hébergement', 'Le site est servi par GitHub Pages. Comme tout hébergeur, GitHub reçoit votre adresse IP quand vous chargez une page.'],
+    ],
+  },
+};

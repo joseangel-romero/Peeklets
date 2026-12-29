@@ -1,0 +1,8 @@
+---
+import { mascotSvg, type Mood } from './mascots';
+import type { ToolId } from './tools';
+
+interface Props { id: ToolId; mood?: Mood }
+const { id, mood } = Astro.props;
+---
+<Fragment set:html={mascotSvg(id, mood)} />

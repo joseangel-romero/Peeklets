@@ -1,0 +1,85 @@
+import type { Dict } from './en';
+
+const es: Dict = {
+  nav: { text: 'Texto', images: 'Imágenes', documents: 'Documentos', menu: 'Herramientas' },
+  pages: {
+    text: {
+      title: 'Comparar textos online: gratis y privado | Diffalyze',
+      description: 'Pega dos textos o suelta dos archivos y ve todas las diferencias lado a lado. Gratis, sin cuenta y sin que nada salga de tu navegador.',
+      h1: 'Compara dos textos',
+      lead: 'Todo ocurre en tu navegador. No se sube nada.',
+    },
+    images: {
+      title: 'Comparar dos imágenes online y ver las diferencias | Diffalyze',
+      description: 'Superpón dos imágenes, desliza un divisor entre ellas o resalta cada píxel que ha cambiado. Gratis y procesado en tu dispositivo.',
+      h1: 'Compara dos imágenes',
+      lead: 'Tus imágenes no salen de tu dispositivo.',
+    },
+    documents: {
+      title: 'Comparar documentos PDF y Word online | Diffalyze',
+      description: 'Encuentra los cambios de texto entre dos versiones de un PDF o un Word, o entre un PDF y un Word. Gratis y privado.',
+      h1: 'Compara archivos PDF y Word',
+      lead: 'Ve qué ha cambiado en el texto. Los archivos se leen en tu dispositivo.',
+    },
+  },
+  app: {
+    original: 'Original', changed: 'Modificado',
+    placeholderA: 'Pega, escribe o suelta un archivo', placeholderB: 'Pega, escribe o suelta un archivo',
+    docPlaceholderA: 'Suelta un PDF o Word', docPlaceholderB: 'Suelta un PDF o Word',
+    open: 'Abrir archivo', clear: 'Vaciar', swap: 'Intercambiar lados', compare: 'Comparar', example: 'Probar un ejemplo', startOver: 'Empezar de nuevo',
+    edit: 'Editar', split: 'Lado a lado', unified: 'Unificada', view: 'Vista',
+    options: 'Opciones', precision: 'Resaltar cambios por', smart: 'Inteligente', word: 'Palabra', char: 'Carácter',
+    ignore: 'Ignorar', whitespace: 'Espacios', case: 'Mayúsculas y minúsculas', blankLines: 'Líneas en blanco',
+    pattern: 'Texto que cumpla un patrón', patternHint: 'Expresión regular, por ejemplo \\d{2}:\\d{2}', patternInvalid: 'No es una expresión regular válida, así que no se está aplicando.',
+    display: 'Visualización', wrap: 'Ajustar líneas largas', collapse: 'Ocultar líneas sin cambios', language: 'Colores de sintaxis', auto: 'Detectar automáticamente', plain: 'Ninguno',
+    export: 'Exportar', copyLink: 'Copiar enlace para compartir', copyPatch: 'Copiar como parche', downloadPatch: 'Descargar .patch', downloadHtml: 'Descargar como HTML', print: 'Imprimir o guardar como PDF',
+    copyA: 'Copiar texto original', copyB: 'Copiar texto modificado', downloadB: 'Descargar texto modificado',
+    history: 'Historial', historyEmpty: 'Aquí aparecerán tus comparaciones. Solo se guardan en este navegador.',
+    historyKeep: 'Guardar mis comparaciones en este navegador', historyClear: 'Eliminar todo', historyDelete: 'Eliminar', close: 'Cerrar', untitled: 'Sin título',
+    prev: 'Cambio anterior', next: 'Cambio siguiente', search: 'Buscar en la comparación', noHits: 'Sin resultados',
+    undo: 'Deshacer', redo: 'Rehacer', toRight: 'Copiar este cambio a la derecha', toLeft: 'Copiar este cambio a la izquierda',
+    editLine: 'Doble clic para editar esta línea', editing: 'Editar línea. Intro guarda, Escape cancela.',
+    showLines: 'Mostrar {n} líneas sin cambios', movedTo: 'Movida a la línea {n}', movedFrom: 'Movida desde la línea {n}',
+    added: 'añadidas', removed: 'eliminadas', modified: 'modificadas', moved: 'movidas',
+    identical: 'Los dos textos son idénticos.', equalIgnoring: 'No hay diferencias con las opciones de ignorar actuales.', onlyEol: 'El texto es idéntico. Solo cambian los finales de línea (Windows y Unix).',
+    working: 'Comparando…', reading: 'Leyendo archivo…',
+    copied: 'Copiado', linkCopied: 'Enlace copiado. Contiene los dos textos: compártelo solo con quien pueda leerlos.', linkTooLong: 'Esta comparación es demasiado larga para un enlace. Expórtala como HTML.', copyFailed: 'El navegador ha bloqueado el acceso al portapapeles.',
+    badLink: 'Este enlace está incompleto o dañado. Pide que te lo envíen de nuevo.',
+    timeout: 'La comparación ha tardado demasiado y se ha detenido. Prueba con un patrón más sencillo o textos más cortos.', failed: 'La comparación ha fallado. Recarga la página e inténtalo de nuevo.',
+    fileErrors: { tooLarge: '{name} supera los 25 MB.', binary: '{name} no es un archivo de texto. Puedes abrir texto, código, PDF y .docx.', noText: 'No hay texto en {name}. Puede que sea un escaneo.', unreadable: 'No se ha podido leer {name}. Puede estar dañado o protegido con contraseña.' },
+    large: 'Vista previa de las primeras líneas. Este texto es demasiado largo para editarlo aquí; tras comparar, haz doble clic en una línea para cambiarla.',
+    needBoth: 'Añade texto al menos en un lado para comparar.', lineCount: '{n} líneas', lineCountOne: '1 línea',
+  },
+  image: {
+    original: 'Original', changed: 'Modificada', drop: 'Suelta o pega una imagen', choose: 'Elegir archivo', replace: 'Cambiar',
+    slider: 'Divisor', overlay: 'Superposición', difference: 'Diferencia', side: 'Lado a lado', view: 'Vista',
+    position: 'Posición del divisor', opacity: 'Opacidad de la imagen modificada', tolerance: 'Tolerancia', zoomFit: 'Ajustar', zoomFull: 'Tamaño real', zoom: 'Zoom',
+    result: '{p} % de los píxeles son distintos', same: 'Las imágenes son idénticas.', sameTolerance: 'No hay diferencias con esta tolerancia.', sizes: 'Los tamaños son distintos: {a} y {b}. Se alinean por la esquina superior izquierda.',
+    example: 'Probar un ejemplo', startOver: 'Empezar de nuevo', swap: 'Intercambiar lados', download: 'Descargar diferencia', error: 'No se ha podido abrir {name} como imagen.', tooLarge: '{name} tiene demasiados píxeles para compararla en el navegador (límite: 25 megapíxeles).', working: 'Comparando…',
+  },
+  featuresTitle: 'Cada detalle, a la vista',
+  features: [
+    { id: 'smart', title: 'Hasta la última letra', body: 'Palabras enteras si se sustituyeron; solo las letras si se retocaron.' },
+    { id: 'moved', title: 'Mover no es borrar', body: 'Las líneas que solo cambiaron de sitio te dicen adónde fueron.' },
+    { id: 'ignore', title: 'Menos ruido', body: 'Omite espacios, mayúsculas o patrones como las horas.' },
+  ],
+  faqTitle: 'Preguntas',
+  faq: {
+    text: [
+      ['¿Es gratis?', 'Sí. Todas las funciones son gratuitas y no hace falta cuenta. El código es abierto.'],
+      ['¿Se sube mi texto?', 'No. La comparación se hace dentro de tu navegador y sigue funcionando sin conexión una vez cargada la página.'],
+      ['¿Puedo fusionar y editar el resultado?', 'Sí. En la vista lado a lado, usa las flechas para copiar un cambio al otro lado. En cualquier vista, haz doble clic en una línea para editarla. Con Alt+↑ y Alt+↓ saltas entre cambios.'],
+      ['¿Cómo funcionan los enlaces sin servidor?', 'Los dos textos se comprimen dentro del propio enlace, después del signo #. Los navegadores no envían esa parte a las webs. Quien tenga el enlace puede leer los textos.'],
+    ],
+    images: [
+      ['¿Qué formatos puedo usar?', 'Cualquier imagen que tu navegador pueda mostrar, como PNG, JPEG, WebP, AVIF, GIF y SVG.'],
+      ['¿Para qué sirve la tolerancia?', 'Indica cuánto deben diferir dos píxeles para contar. Súbela para ignorar el ruido de compresión de los JPEG.'],
+    ],
+    documents: [
+      ['¿Qué se compara exactamente?', 'Solo el texto. Las imágenes, el formato y los comentarios no. Las líneas cortadas por la maquetación se vuelven a unir en párrafos.'],
+      ['¿Puedo comparar un PDF escaneado?', 'Todavía no. Un escaneo es una foto del texto, y Diffalyze necesita un PDF con texto seleccionable.'],
+      ['¿Funciona con archivos .doc?', 'No. Guárdalo antes como .docx en Word, Pages, LibreOffice o Google Docs.'],
+    ],
+  },
+};
+export default es;

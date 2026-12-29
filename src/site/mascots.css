@@ -1,0 +1,53 @@
+/* Peeklets. The mood lives in data-mood; colours per tool in --tool. */
+[data-tool='diffalyze'] { --tool: #1fa855; } [data-tool='puff'] { --tool: #3f93f7; } [data-tool='blot'] { --tool: #7a639a; }
+[data-tool='sheaf'] { --tool: #f4705d; } [data-tool='comb'] { --tool: #ffc93c; } [data-tool='braces'] { --tool: #18b39b; }
+[data-tool='hoot'] { --tool: #4856b8; } [data-tool='quirk'] { --tool: #a970f5; } [data-tool='squawk'] { --tool: #23a559; }
+
+.mk { display: block; width: 100%; overflow: hidden; color: var(--muted); }
+.mk-ink { fill: light-dark(#14171a, #465362); }
+.mk-happy, .mk-asleep, .mk-zzz { display: none; }
+.mk-body { transform-box: view-box; transform-origin: 50% 100%; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.mk-open { transform-box: fill-box; transform-origin: center; animation: mk-blink 5s infinite; }
+.mk-pupils { animation: mk-look 6s ease-in-out infinite; }
+.mk-watching .mk-pupils { animation: none; transform: translate(var(--gx, 0), var(--gy, 0)); transition: transform 0.12s ease-out; }
+.mk-t { transform-box: fill-box; transform-origin: center; transition: transform 0.35s; }
+
+.mk[data-mood='done'] .mk-open, .mk[data-mood='sleep'] .mk-open { display: none; }
+.mk[data-mood='done'] .mk-happy, .mk[data-mood='sleep'] .mk-asleep, .mk[data-mood='sleep'] .mk-zzz { display: block; }
+.mk[data-mood='done'] .mk-body { animation: mk-hop 0.8s ease-in-out infinite; }
+.mk[data-mood='sleep'] .mk-body { transform: translateY(5px); animation: mk-breathe 4s ease-in-out infinite alternate; }
+.mk[data-mood='sleep'] .mk-zzz path { animation: mk-zzz 3.2s ease-in-out infinite; }
+.mk[data-mood='sleep'] .mk-zzz path + path { animation-delay: 0.5s; }
+.mk[data-mood='oops'] .mk-body { transform: translateY(20px); }
+.mk[data-mood='oops'] .mk-pupils { animation: none; transform: translateY(-3px); }
+
+/* Each one works in its own way. */
+.mk[data-mood='work'] .mk-t { animation: mk-tilt 0.35s ease-in-out infinite alternate; }
+.mk[data-tool='diffalyze'] .mk-t, .mk[data-tool='puff'] .mk-t { transform-origin: 50% 100%; }
+.mk[data-mood='work'] .mk-t2 { animation-direction: alternate-reverse; }
+.mk[data-tool='puff'][data-mood='work'] .mk-t { animation: mk-deflate 1.4s ease-in-out infinite; }
+.mk[data-tool='blot'][data-mood='work'] .mk-t { animation: mk-cover 1.8s ease-in-out infinite; }
+.mk[data-tool='sheaf'][data-mood='work'] .mk-t { animation: mk-fan 0.6s ease-in-out infinite alternate; }
+.mk[data-tool='comb'][data-mood='work'] .mk-t { animation: mk-flap 0.12s linear infinite alternate; }
+.mk[data-tool='comb'] .mk-t { transform-origin: 100% 100%; } .mk[data-tool='comb'] .mk-t2 { transform-origin: 0 100%; }
+.mk[data-tool='braces'][data-mood='work'] .mk-t { animation: mk-squeeze 0.5s ease-in-out infinite alternate; }
+.mk[data-tool='braces'][data-mood='work'] .mk-t2 { animation-name: mk-squeeze-back; animation-direction: alternate; }
+.mk[data-tool='hoot'][data-mood='work'] .mk-t { animation: mk-turn 2.4s steps(12) infinite; }
+.mk[data-tool='quirk'][data-mood='work'] .mk-t { animation: mk-flicker 0.7s steps(1) infinite alternate; }
+.mk[data-tool='squawk'][data-mood='work'] .mk-t { transform-origin: 50% 0; animation: mk-talk 0.22s ease-in-out infinite alternate; }
+
+@keyframes mk-look { 0%, 14%, 100% { transform: none; } 24%, 44% { transform: translate(-3px, 2px); } 56%, 80% { transform: translate(3px, 2px); } }
+@keyframes mk-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.08); } }
+@keyframes mk-hop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-9px); } }
+@keyframes mk-breathe { from { transform: translateY(5px); } to { transform: translateY(1px); } }
+@keyframes mk-zzz { 0%, 100% { opacity: 0; } 40%, 70% { opacity: 1; } }
+@keyframes mk-tilt { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes mk-deflate { 0%, 100% { transform: none; } 50% { transform: scale(0.72); } }
+@keyframes mk-cover { 0%, 25%, 100% { transform: none; } 45%, 80% { transform: translateY(20px); } }
+@keyframes mk-fan { from { transform: none; } to { transform: translate(5px, -6px); } }
+@keyframes mk-flap { from { transform: none; } to { transform: scaleY(0.45); } }
+@keyframes mk-squeeze { from { transform: translateX(-3px); } to { transform: translateX(6px); } }
+@keyframes mk-squeeze-back { from { transform: translateX(3px); } to { transform: translateX(-6px); } }
+@keyframes mk-turn { to { transform: rotate(360deg); } }
+@keyframes mk-flicker { 0% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes mk-talk { from { transform: scaleY(0.4); } to { transform: none; } }

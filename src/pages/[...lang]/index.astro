@@ -1,0 +1,114 @@
+---
+import Base from '@/site/Base.astro';
+import Mascot from '@/site/Mascot.astro';
+import { fill, langPaths, type Lang } from '@/site/i18n';
+import { KINDS, toolList, toolUrl } from '@/site/tools';
+import { kindNames, texts as t } from '@/home/texts';
+
+export const getStaticPaths = langPaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Peeklets', inLanguage: lang,
+  description: t.description[lang], url: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+<Base {lang} title={t.title[lang]} description={t.description[lang]} {jsonLd}>
+  <section class="wrap hero">
+    <h1>{t.h1[lang]}</h1>
+    <p class="lead">{t.lead[lang]}</p>
+    <ul class="cast">
+      {toolList.map((tool) => (
+        <li data-tool={tool.id}><a href={`#${tool.id}`}><span class="bubble"><b>{tool.name}</b>{tool.does[lang]}</span><Mascot id={tool.id} /></a></li>
+      ))}
+    </ul>
+  </section>
+  <div class="segments"></div>
+
+  <section class="paper finder"><div class="wrap">
+    <h2 id="ask">{t.ask[lang]}</h2>
+    <div class="kinds" role="group" aria-labelledby="ask">
+      {KINDS.map((kind) => <button type="button" class="btn line" data-kind={kind} aria-pressed="false">{kindNames[kind][lang]}</button>)}
+    </div>
+    <p id="status" role="status" data-hint={t.hint[lang]} data-tap={t.tap[lang]} data-drop={t.drop[lang]} data-unknown={t.unknown[lang]} data-one={t.one[lang]} data-many={t.many[lang]} data-ready={t.ready[lang]} data-none={t.none[lang]}>{t.hint[lang]}</p>
+  </div></section>
+
+  <section class="wrap family">
+    <div class="head"><h2 id="family" tabindex="-1">{t.tools[lang]}</h2><button type="button" class="btn line" id="all" hidden>{t.all[lang]}</button></div>
+    <ul class="tiles">
+      {toolList.map((tool) => {
+        const links = tool.ready && Object.fromEntries([['', toolUrl(tool.id, lang)], ...tool.accepts.map((kind) => [kind, toolUrl(tool.id, lang, kind)])]);
+        return (
+          <li class="tile" id={tool.id} data-tool={tool.id} data-accepts={tool.accepts.join(' ')} data-ready={tool.ready ? '' : undefined}>
+            <div class="stage paper"><Mascot id={tool.id} mood={tool.ready ? 'idle' : 'sleep'} /></div>
+            <h3>{tool.name}</h3>
+            <p>{tool.does[lang]}</p>
+            {links
+              ? <a class="btn primary" href={links['']} data-links={JSON.stringify(links)}>{fill(t.open[lang], { name: tool.name })}</a>
+              : <span class="soon">{t.building[lang]}</span>}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import '@/home/home';
+</script>
+
+<style>
+  .hero { padding-top: clamp(28px, 5vw, 64px); text-align: center; }
+  h1 { max-width: 27ch; margin-inline: auto; }
+  .lead { margin: 18px auto 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  .cast { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; margin-top: 128px; }
+  .cast li { position: relative; }
+  .cast a { display: block; color: inherit; text-decoration: none; }
+  .cast :global(.mk) { animation: peek 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
+  .cast li:nth-child(5) :global(.mk) { animation-delay: 0.1s; }
+  .cast li:is(:nth-child(4), :nth-child(6)) :global(.mk) { animation-delay: 0.2s; }
+  .cast li:is(:nth-child(3), :nth-child(7)) :global(.mk) { animation-delay: 0.3s; }
+  .cast li:is(:nth-child(2), :nth-child(8)) :global(.mk) { animation-delay: 0.4s; }
+  .cast li:is(:nth-child(1), :nth-child(9)) :global(.mk) { animation-delay: 0.5s; }
+  .cast a:is(:hover, :focus-visible) :global(.mk-body) { transform: translateY(-5px); }
+  .cast li.away :global(.mk-body) { transform: translateY(64px); }
+  @keyframes peek { from { transform: translateY(100%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0); } }
+
+  .bubble { position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 5; width: 232px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); box-shadow: var(--shadow); font-size: 15px; line-height: 1.4; text-align: left; opacity: 0; transform: translate(-50%, 6px); transition: opacity 0.15s, transform 0.15s; pointer-events: none; }
+  .bubble b { display: block; font-size: 17px; }
+  .cast li:nth-child(-n + 2) .bubble { left: 0; transform: translateY(6px); }
+  .cast li:nth-child(n + 8) .bubble { left: auto; right: 0; transform: translateY(6px); }
+  .cast a:is(:hover, :focus-visible) .bubble { opacity: 1; transform: translate(-50%, 0); }
+  .cast li:is(:nth-child(-n + 2), :nth-child(n + 8)) a:is(:hover, :focus-visible) .bubble { transform: none; }
+
+  .finder { padding-block: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--line); text-align: center; }
+  .finder h2 { font-size: clamp(24px, 2.4vw, 30px); }
+  .kinds { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 16px; }
+  #status { min-height: 1.55em; color: var(--muted); }
+  :global(body.dragging) .finder { outline: 3px dashed var(--focus); outline-offset: -12px; }
+
+  .family { padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 104px); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 28px; }
+  #family:focus { outline: none; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+  .tile { display: flex; flex-direction: column; align-items: flex-start; }
+  .stage { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 190px; border: 1px solid var(--line); border-bottom: 5px solid var(--tool); border-radius: 8px 8px 0 0; }
+  .stage :global(.mk) { width: 180px; }
+  h3 { margin-top: 18px; font-size: 25px; }
+  .tile p { margin: 6px 0 16px; color: var(--muted); }
+  .tile .btn, .soon { margin-top: auto; }
+  .soon { display: inline-flex; align-items: center; min-height: 36px; font-size: 15px; font-weight: 500; }
+  .soon::before { content: ''; width: 10px; height: 10px; margin-right: 9px; background: var(--tool); }
+
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    .cast { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; margin-top: 28px; }
+    .cast li { width: calc(20% - 6px); border-bottom: 5px solid var(--tool); }
+    .cast li:nth-child(-n + 5) { margin-bottom: 14px; }
+    .cast li:nth-child(n + 6) { border-bottom: 0; }
+    .bubble { display: none; }
+  }
+  @media (max-width: 560px) { .tiles { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+</style>

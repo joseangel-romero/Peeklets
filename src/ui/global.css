@@ -1,0 +1,65 @@
+/* In a layer, so any style of a page or tool wins over these. */
+@layer base {
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d1117);
+  --soft: light-dark(#f1f3f2, #1a2028);
+  --paper: light-dark(#f2f5f3, #10161d);
+  --grid: light-dark(#e6ebe8, #1a222b);
+  --ink: light-dark(#0b0d0c, #f0f4f8);
+  --muted: light-dark(#525d55, #a3afba);
+  --line: light-dark(#dfe4e0, #28313b);
+  --line-strong: light-dark(#cbd2cd, #3b4551);
+  --brand: light-dark(#08872b, #3fb950);
+  --brand-soft: light-dark(#dff5e4, #12301c);
+  --focus: light-dark(#1f7cf2, #4c9aff);
+  --shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+  --sans: 'Mona Sans Variable', system-ui, sans-serif;
+  --side: clamp(16px, 4vw, 48px);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, ::before, ::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 24px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--bg); font: 17px/1.55 var(--sans); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 500; line-height: 1.1; letter-spacing: -0.022em; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5.2vw, 60px); line-height: 1.06; }
+h2 { font-size: clamp(27px, 3.2vw, 40px); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: calc(1240px + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }
+.lead { max-width: 58ch; color: var(--muted); font-size: clamp(17px, 1.5vw, 19px); text-wrap: balance; }
+
+/* Controls. A plain .btn has no border; .line and .primary add weight. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--ink); font: 500 15px/1 var(--sans); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover:not(:disabled) { background: var(--soft); }
+.btn:disabled, .seg button:disabled { opacity: 0.4; cursor: default; }
+.btn.icon { width: 36px; padding: 0; }
+.btn.line { border-color: var(--line-strong); background: var(--bg); }
+.btn.line:hover:not(:disabled) { border-color: var(--muted); }
+.btn.primary { background: light-dark(#08872b, #238636); color: #fff; font-weight: 600; }
+.btn.primary:hover:not(:disabled) { background: light-dark(#067224, #2a9a40); }
+.btn[aria-pressed='true'], .btn[aria-pressed='true']:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.check { display: flex; align-items: center; gap: 9px; padding: 6px 0; cursor: pointer; }
+.check input { width: 17px; height: 17px; margin: 0; accent-color: var(--brand); flex: none; }
+.seg { display: inline-flex; padding: 3px; border-radius: 9px; background: var(--soft); }
+.seg button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: 500 15px/1 var(--sans); cursor: pointer; white-space: nowrap; }
+.seg button:hover:not(:disabled) { color: var(--ink); }
+.seg button[aria-pressed='true'] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.16); }
+.seg.full { display: flex; } .seg.full button { flex: 1; }
+
+/* Larger targets for fingers. */
+@media (pointer: coarse) { .btn, .seg button { min-height: 44px; } .btn.icon { width: 44px; } }
+
+/* Family language: a bar of coloured segments that mascots peek over, and squared paper. */
+.segments { height: 5px; background: linear-gradient(90deg, #1f7cf2 0 16.67%, #0f9d45 0 33.33%, #f0604d 0 50%, #a970f5 0 66.67%, #ff7fcf 0 83.33%, #0f9d45 0); }
+.paper { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 10px 10px, var(--paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
+}

@@ -1,0 +1,128 @@
+---
+import '@fontsource-variable/mona-sans/index.css';
+import '@/ui/global.css';
+import './mascots.css';
+import themeScript from './theme.js?raw';
+import { common, DEFAULT_LANG, LANG_NAMES, LANGS, LOCALES, pagePath, withBase, type Lang } from './i18n';
+import { logo } from './logo';
+import { tools, toolList, toolUrl, type ToolId } from './tools';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Path of the page without the language, such as `diffalyze/images/`. */
+  page?: string;
+  /** The tool this page belongs to. */
+  tool?: ToolId;
+  /** Picture for shared links, inside public/og. */
+  image?: string;
+  jsonLd?: object;
+  noindex?: boolean;
+  /** Allows WebAssembly on this page. */
+  wasm?: boolean;
+}
+const { lang, title, description, page = '', tool, image = 'home.png', jsonLd, wasm } = Astro.props;
+// A tool under construction has an address, but search engines should not list it yet.
+const noindex = Astro.props.noindex || toolList.some((t) => t.id === tool && !t.ready);
+const absolute = (path: string) => new URL(withBase(path), Astro.site).href;
+const repo = 'https://github.com/joseangel-romero/Peeklets';
+if (wasm) {
+  // Adding any source replaces the default one, so 'self' has to be repeated.
+  for (const source of ["'self'", "'wasm-unsafe-eval'"]) Astro.csp?.insertScriptResource(source);
+}
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex ? <meta name="robots" content="noindex" /> : (<>
+      <link rel="canonical" href={absolute(pagePath(lang, page))} />
+      {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absolute(pagePath(l, page))} />)}
+      <link rel="alternate" hreflang="x-default" href={absolute(pagePath(DEFAULT_LANG, page))} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Peeklets" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={absolute(pagePath(lang, page))} />
+      <meta property="og:locale" content={LOCALES[lang]} />
+      <meta property="og:image" content={absolute(`og/${image}`)} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>)}
+    <link rel="icon" href={withBase(tool ? `icons/${tool}.svg` : 'favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('manifest.webmanifest')} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    {import.meta.env.PROD && <meta name="peeklets-offline" content={`${lang}/${page.split('/')[0] || 'home'}`} data-worker={withBase('sw.js')} />}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    <script is:inline set:html={themeScript} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{common.skip[lang]}</a>
+    <header class="wrap top">
+      <a class="brand" href={withBase(pagePath(lang))}>
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" set:html={logo('currentColor')} />
+        Peeklets
+      </a>
+      {tool && <a class="app" href={toolUrl(tool, lang)}>{tools[tool].name}</a>}
+      <slot name="nav" />
+      <div class="prefs">
+        <details class="lang">
+          <summary aria-label={`${lang.toUpperCase()}, ${common.language[lang]}: ${LANG_NAMES[lang]}`}>{lang.toUpperCase()}</summary>
+          <ul>{LANGS.map((l) => <li><a href={withBase(pagePath(l, page))} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</a></li>)}</ul>
+        </details>
+        <button id="theme" type="button" aria-label={common.theme[lang]} title={common.theme[lang]}>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="1.700" /><path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer><div class="wrap foot"><strong>Peeklets</strong><span>{common.promise[lang]}</span>
+      <a href={withBase(pagePath(lang, 'privacy/'))}>{common.privacy[lang]}</a><a href={repo}>{common.source[lang]}</a><a href={`${repo}/issues`}>{common.report[lang]}</a><a href={withBase('licenses.txt')}>{common.licences[lang]}</a>
+    </div></footer>
+    <script>
+      const root = document.documentElement;
+      document.getElementById('theme')!.addEventListener('click', () => {
+        const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('peeklets:theme', root.dataset.theme); } catch { /* storage blocked */ }
+      });
+      const menu = document.querySelector<HTMLDetailsElement>('.lang')!;
+      document.addEventListener('pointerdown', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+      menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary')!.focus(); } });
+      // Stores this section for offline use.
+      const offline = document.querySelector<HTMLMetaElement>('meta[name=peeklets-offline]');
+      if (offline && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.register(offline.dataset.worker!).catch(() => {});
+        navigator.serviceWorker.ready.then((r) => r.active?.postMessage({ keep: offline.content }));
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 60; padding: 10px 14px; background: var(--ink); color: var(--bg); }
+  .skip:focus { top: 8px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; min-height: 68px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 21px; font-weight: 650; letter-spacing: -0.02em; text-decoration: none; }
+  .app { padding: 4px 0 4px 14px; border-left: 1px solid var(--line-strong); font-size: 18px; text-decoration: none; }
+  .prefs { display: flex; align-items: center; margin-left: auto; }
+  .lang { position: relative; }
+  .lang summary { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 6px; font-size: 15px; font-weight: 550; list-style: none; cursor: pointer; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:hover, #theme:hover { background: var(--soft); }
+  .lang ul { position: absolute; right: 0; z-index: 40; margin: 4px 0 0; padding: 6px; list-style: none; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: var(--shadow); }
+  .lang li a { display: block; padding: 9px 28px 9px 12px; border-radius: 5px; text-decoration: none; }
+  .lang li a:hover { background: var(--soft); } .lang li a[aria-current] { font-weight: 700; }
+  #theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+  footer { border-top: 1px solid var(--line); }
+  .foot { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-block: 28px; font-size: 16px; }
+  .foot a { color: var(--muted); text-decoration: none; } .foot a:hover { color: var(--ink); text-decoration: underline; }
+  .foot span { color: var(--muted); }
+</style>
