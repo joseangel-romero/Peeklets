@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Harmful releases are usually found within days. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+    groups:
+      # Small updates come together in one pull request; major ones, one by one.
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Follows the version of Node.js in use, not the latest one.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']

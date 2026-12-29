@@ -16,6 +16,7 @@ Peeklets is a website of small tools for everyday files. Each tool does a single
 - [Architecture](#architecture)
 - [Adding a tool](#adding-a-tool)
 - [Deployment](#deployment)
+- [Automated checks](#automated-checks)
 - [Contributing](#contributing)
 - [Licence](#licence)
 
@@ -152,6 +153,12 @@ Canonical links and the sitemap use the address configured in GitHub Pages, so a
 ```bash
 SITE_URL=https://example.com BASE_PATH=/ npm run build
 ```
+
+## Automated checks
+
+- **Dependabot** proposes dependency updates every week, and security fixes as soon as they are available. Each proposal must pass the tests.
+- **CodeQL** looks for security problems in the TypeScript and JavaScript files and in the workflows, on every change and once a week. It does not read `.svelte` or `.astro` files.
+- **Secret scanning** blocks pushes that contain known types of passwords or keys.
 
 ## Contributing
 
