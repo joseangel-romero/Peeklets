@@ -25,12 +25,12 @@ Peeklets is a website of small tools for everyday files. Each tool does a single
 | --- | --- | --- |
 | Diffalyze | Compares texts, images, PDF and Word documents | Available |
 | Puff | Shrinks, converts and cleans images | Available |
+| Quirk | Creates and reads QR codes | Available |
 | [Blot](docs/tools/blot.md) | Hides personal data in texts, screenshots and PDFs | Planned |
 | [Sheaf](docs/tools/sheaf.md) | Joins, splits, sorts and rotates PDF pages | Planned |
 | [Comb](docs/tools/comb.md) | Repairs CSV files | Planned |
 | [Braces](docs/tools/braces.md) | Tidies, checks and converts JSON | Planned |
 | [Hoot](docs/tools/hoot.md) | Finds a meeting time across countries | Planned |
-| [Quirk](docs/tools/quirk.md) | Creates and reads QR codes | Planned |
 | [Squawk](docs/tools/squawk.md) | Turns audio into text | Planned |
 
 The home page suggests the right tool for what the user has at hand, or for a file dropped on the page. Only the name and type of the file are checked.
@@ -70,6 +70,21 @@ When the format and size stay the same and encoding again would not make a JPEG,
 | Conversion time | 5 minutes per image |
 
 The AVIF encoder is downloaded the first time it is used, and works offline from then on. HEIC and animated images are not supported. Colours are converted to sRGB when an image is encoded again.
+
+### Quirk
+
+- QR codes for links, text, Wi-Fi networks and contacts. They hold the content itself, so they never expire or pass through a redirection service.
+- Colours and a logo of your choice.
+- Every code is read back before it can be downloaded, with a warning when phones may struggle with it.
+- Export to PNG and SVG.
+- Reading of one or more codes from an image, dropped, chosen or pasted. The full address is shown, with warnings about some common tricks, and nothing opens on its own.
+
+| Item | Limit |
+| --- | --- |
+| Content of a new code | About 2,300 characters, or 1,270 with a logo; fewer with accents or emoji |
+| Codes read from an image | 20 |
+
+The check simulates a small, blurred picture of the code; it does not replace a test with a phone before printing. Codes lighter than their background can be read, but not created. Live video and barcodes are not supported.
 
 ## Privacy and security
 
@@ -157,4 +172,4 @@ Tools must work without a server, an account or third-party requests. The interf
 
 Peeklets is distributed under the [GNU General Public License v3.0](LICENSE).
 
-It relies on [highlight.js](https://highlightjs.org), [PDF.js](https://mozilla.github.io/pdf.js/), [Mammoth](https://github.com/mwilliamson/mammoth.js), [pixelmatch](https://github.com/mapbox/pixelmatch), [jSquash](https://github.com/jamsinclair/jSquash) and [client-zip](https://github.com/Touffy/client-zip), and uses the Mona Sans and JetBrains Mono typefaces. Each is subject to its own licence; the build collects the full notices in `licenses.txt`.
+It relies on [highlight.js](https://highlightjs.org), [PDF.js](https://mozilla.github.io/pdf.js/), [Mammoth](https://github.com/mwilliamson/mammoth.js), [pixelmatch](https://github.com/mapbox/pixelmatch), [jSquash](https://github.com/jamsinclair/jSquash), [client-zip](https://github.com/Touffy/client-zip), [uqr](https://github.com/unjs/uqr) and [zxing-wasm](https://github.com/Sec-ant/zxing-wasm), and uses the Mona Sans and JetBrains Mono typefaces. Each is subject to its own licence; the build collects the full notices in `licenses.txt`.

@@ -27,6 +27,10 @@ describe('tools', () => {
     expect(toolUrl('diffalyze', 'es', 'image')).toBe('/es/diffalyze/images/');
     expect(toolUrl('diffalyze', 'en', 'csv')).toBe('/diffalyze/');
   });
+  it('opens Quirk to read an image and to create from a link', () => {
+    expect(toolUrl('quirk', 'en', 'image')).toBe('/quirk/read/');
+    expect(toolUrl('quirk', 'fr', 'link')).toBe('/fr/quirk/');
+  });
 });
 
 describe('kindOf', () => {

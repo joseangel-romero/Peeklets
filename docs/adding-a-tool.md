@@ -37,7 +37,9 @@ Available for reuse:
 
 - `lib/files.ts`: reads text, PDF and Word files, and downloads files.
 - `lib/latest-job.ts`: runs jobs in a Web Worker, with cancellation and a time limit.
-- `site/ToolPage.astro`: the finished page of a tool, with its heading, mascot, squared paper and questions. It brings `ui/sheet.css`, with the sheet, bar, empty state and footer. With `reacts`, the mascot stays in sight next to a result.
+- `site/ToolPage.astro`: the finished page of a tool, with its heading, mascot, squared paper and questions. It brings `ui/sheet.css`, with the sheet, bar, empty state and footer. With `reacts`, the mascot stays in sight next to a result. With `nav`, it links the pages of a tool that has several.
+- `ui/sheet.css` also has the area for dropping a file (`.drop`), the outline while dragging (`.over`) and a short message (`.toast`).
+- `lib/pixels.ts`: detects browsers that return false pixels to prevent tracking.
 - `ui/CompareSlider.svelte`: two images with a divider to drag.
 - `ui/Icon.svelte`, `ui/Menu.svelte` and the classes in `ui/global.css`: `.btn`, `.btn.line`, `.btn.primary`, `.btn.icon`, `.seg`, `.check`.
 
@@ -52,8 +54,8 @@ Available for reuse:
 - Large libraries are loaded with `import()` when needed, not when the page opens.
 - Browser storage keys start with `peeklets:<id>:`.
 - If it uses WebAssembly, its page passes `wasm` to `ToolPage` or `Base`. Other pages are not affected.
-- Offline use is automatic: each visitor stores only the sections they open. Files over 250 KB, or 400 KB for WebAssembly, are stored the first time they are used, so the tool must explain when one is missing.
-- The build collects the licences of the npm packages. If a package contains other libraries without their notices, add them to `integrations/encoders.txt`.
+- Offline use is automatic: each visitor stores only the sections they open. Files over 250 KB, or 1 MB for WebAssembly, are stored the first time they are used, so the tool must explain when one is missing.
+- The build collects the licences of the npm packages. If a package contains other libraries without their notices, add them to `integrations/embedded.txt`.
 - If it stores new data, describe it in `src/site/privacy.ts`.
 
 ## Mascots
@@ -68,4 +70,4 @@ Mascots are drawn in `src/site/mascots.ts` and animated in `src/site/mascots.css
 | `oops` | Something failed |
 | `sleep` | The tool is not available yet |
 
-Change it with the `data-mood` attribute of the `svg`. The mascot accompanies the written message and never replaces it.
+Change it with `setMood` from `site/mascots.ts`. The mascot accompanies the written message and never replaces it.

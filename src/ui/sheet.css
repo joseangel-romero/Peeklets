@@ -21,6 +21,16 @@ body { font-size: 16px; }
 .empty .btn { pointer-events: auto; }
 .tool .tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 8px; background: var(--soft); }
 
+/* The whole sheet waiting for a file. */
+.drop { position: relative; height: clamp(270px, 42vh, 520px); }
+.drop .empty { inset: 20px; }
+.tool .drop .tile { background: color-mix(in srgb, var(--tool) 16%, var(--bg)); }
+.tool.over { outline: 3px dashed var(--focus); outline-offset: 4px; }
+
+/* A short message that goes away on its own. */
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 11px 16px; border-radius: 9px; background: var(--ink); color: var(--bg); transform: translateX(-50%); opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
+.toast.on { opacity: 1; visibility: visible; }
+
 /* A button that opens the file chooser. */
 .picker { position: relative; cursor: pointer; }
 .picker input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; }

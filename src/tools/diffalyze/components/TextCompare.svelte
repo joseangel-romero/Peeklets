@@ -479,9 +479,7 @@
   .opt select { font-family: var(--sans); }
   small { color: var(--muted); font-size: 13px; } small.bad { color: var(--del); }
 
-  .toast, .dropnote { position: fixed; left: 50%; bottom: 24px; z-index: 50; max-width: min(520px, calc(100vw - 32px)); width: max-content; padding: 11px 16px; border-radius: 9px; background: var(--ink); color: var(--bg); transform: translateX(-50%); }
-  .toast { opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
-  .toast.on { opacity: 1; visibility: visible; }
+  .dropnote { position: fixed; left: 50%; bottom: 24px; z-index: 50; max-width: min(520px, calc(100vw - 32px)); width: max-content; padding: 11px 16px; border-radius: 9px; background: var(--ink); color: var(--bg); transform: translateX(-50%); }
 
   @media (max-width: 700px) {
     textarea { font-size: 16px; }

@@ -593,3 +593,9 @@ Alliance for Open Media Patent License 1.0
 2.12. Specification. "Specification" means the specification designated by
       the Alliance for Open Media as a Final Deliverable for which this
       License was issued.
+
+--------------------------------------------------------------------------------
+
+ZXing-C++, inside zxing-wasm
+
+Licensed under the Apache License, Version 2.0. The full text appears above, in the notices of the @jsquash packages.

@@ -12,6 +12,8 @@ interface Props {
   /** Path of the page without the language, such as `diffalyze/images/`. */
   page: string;
   meta: { title: string; description: string; h1: string; lead: string };
+  /** Links to the other pages of the tool. */
+  nav?: { label: string; links: { text: string; page: string }[] };
   faqTitle: string;
   faq: string[][];
   /** Keeps the mascot in sight next to a result, for tools that change its mood. */
@@ -19,7 +21,7 @@ interface Props {
   /** Allows WebAssembly on this page. */
   wasm?: boolean;
 }
-const { lang, tool, page, meta, faqTitle, faq, reacts, wasm } = Astro.props;
+const { lang, tool, page, meta, nav, faqTitle, faq, reacts, wasm } = Astro.props;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,7 +36,11 @@ const jsonLd = {
 };
 ---
 <Base {lang} {page} {tool} {wasm} image={`${tool}.png`} title={meta.title} description={meta.description} {jsonLd}>
-  <slot name="nav" slot="nav" />
+  {nav && (
+    <nav slot="nav" aria-label={nav.label}>
+      {nav.links.map((link) => <a href={withBase(pagePath(lang, link.page))} aria-current={link.page === page ? 'page' : undefined}>{link.text}</a>)}
+    </nav>
+  )}
 
   <div class:list={['hero wrap', { reacts }]}>
     <div class="rules">
@@ -65,6 +71,10 @@ const jsonLd = {
 </script>
 
 <style>
+  nav { display: flex; gap: 2px; margin-left: 8px; }
+  nav a { padding: 7px 11px; border-radius: 6px; font-size: 15px; text-decoration: none; }
+  nav a:hover { background: var(--soft); }
+  nav a[aria-current] { font-weight: 600; background: var(--soft); }
   :global(.rules) { border-inline: 1px solid var(--line); }
   .hero .rules { padding: clamp(28px, 5.4vh, 60px) 20px 0; text-align: center; }
   h1 { margin: 0; font-size: clamp(36px, 4.600vw, 60px); font-weight: 480; line-height: 1.08; letter-spacing: -0.025em; }
@@ -90,5 +100,5 @@ const jsonLd = {
   summary::after { content: '+'; font: 400 22px/1.2 var(--mono); color: var(--muted); }
   details[open] summary::after { content: '−'; }
   details p { margin: 0; padding: 0 28px 24px; max-width: 74ch; color: var(--muted); font-size: 17px; }
-  @media (max-width: 700px) { summary, details p { padding-inline: 18px; } .hero .rules { padding-top: 26px; } }
+  @media (max-width: 700px) { nav { order: 3; width: 100%; margin: 0 0 8px -11px; } nav a { padding-block: 10px; } summary, details p { padding-inline: 18px; } .hero .rules { padding-top: 26px; } }
 </style>

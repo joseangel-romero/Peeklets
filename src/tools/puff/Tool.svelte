@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount, tick } from 'svelte';
-  import type { Mood } from '@/site/mascots';
+  import { setMood, type Mood } from '@/site/mascots';
   import { download } from '@/lib/files';
   import { TimeoutError } from '@/lib/latest-job';
   import CompareSlider from '@/ui/CompareSlider.svelte';
@@ -58,7 +58,7 @@
   const size = (w: number, h: number) => `${w} × ${h}`;
 
   // The mascot lives in the heading, outside this component.
-  $effect(() => { document.querySelector('.hero .mk')?.setAttribute('data-mood', mood); });
+  $effect(() => { setMood(mood); });
 
   // Workers
 
@@ -338,10 +338,7 @@
 </div>
 
 <style>
-  .over { outline: 3px dashed var(--focus); outline-offset: 4px; }
-  .drop { position: relative; height: clamp(270px, 42vh, 520px); }
-  .drop .empty { inset: 20px; }
-  .drop .tile { background: color-mix(in srgb, var(--tool) 16%, var(--bg)); color: light-dark(#1762c4, #83bdf5); }
+  .drop .tile { color: light-dark(#1762c4, #83bdf5); }
 
   .quality, .limits { display: flex; align-items: center; gap: 8px; font-size: 15px; white-space: nowrap; }
   .quality input { width: 130px; margin: 0; accent-color: var(--ink); }

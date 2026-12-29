@@ -1,0 +1,24 @@
+---
+import ToolPage from '@/site/ToolPage.astro';
+import { langParam, LANGS, type Lang } from '@/site/i18n';
+import Create from '@/tools/quirk/components/Create.svelte';
+import Read from '@/tools/quirk/components/Read.svelte';
+import { dictionaries, PAGE_PATHS, type PageId } from '@/tools/quirk/i18n';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => (Object.keys(PAGE_PATHS) as PageId[]).map((page) => ({
+    params: { lang: langParam(lang), page: PAGE_PATHS[page].replace(/\/$/, '') || undefined },
+    props: { lang, page },
+  })));
+}
+interface Props { lang: Lang; page: PageId }
+const { lang, page } = Astro.props;
+const t = dictionaries[lang];
+---
+<ToolPage {lang} tool="quirk" page={`quirk/${PAGE_PATHS[page]}`} meta={t.pages[page]}
+  nav={{ label: t.nav.menu, links: (['create', 'read'] as const).map((p) => ({ text: t.nav[p], page: `quirk/${PAGE_PATHS[p]}` })) }}
+  faqTitle={t.faqTitle} faq={t.faq[page]} reacts wasm>
+  {page === 'read'
+    ? <Read client:load t={t.read} problems={t.problems} retry={t.retry} />
+    : <Create client:load t={t.create} problems={t.problems} retry={t.retry} />}
+</ToolPage>

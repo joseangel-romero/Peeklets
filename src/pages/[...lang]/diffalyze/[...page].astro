@@ -5,7 +5,7 @@ import { langParam } from '@/site/i18n';
 import ImageCompare from '@/tools/diffalyze/components/ImageCompare.svelte';
 import Sample from '@/tools/diffalyze/components/Sample.astro';
 import TextCompare from '@/tools/diffalyze/components/TextCompare.svelte';
-import { dictionaries, LANGS, PAGE_PATHS, pagePath, withBase, type Lang, type PageId } from '@/tools/diffalyze/i18n';
+import { dictionaries, LANGS, PAGE_PATHS, type Lang, type PageId } from '@/tools/diffalyze/i18n';
 import '@/tools/diffalyze/styles.css';
 
 export function getStaticPaths() {
@@ -18,11 +18,9 @@ interface Props { lang: Lang; page: PageId }
 const { lang, page } = Astro.props;
 const t = dictionaries[lang];
 ---
-<ToolPage {lang} tool="diffalyze" page={`diffalyze/${PAGE_PATHS[page]}`} meta={t.pages[page]} faqTitle={t.faqTitle} faq={t.faq[page]}>
-  <nav slot="nav" aria-label={t.nav.menu}>
-    {(['text', 'images', 'documents'] as const).map((p) => <a href={withBase(pagePath(lang, p))} aria-current={p === page ? 'page' : undefined}>{t.nav[p]}</a>)}
-  </nav>
-
+<ToolPage {lang} tool="diffalyze" page={`diffalyze/${PAGE_PATHS[page]}`} meta={t.pages[page]}
+  nav={{ label: t.nav.menu, links: (['text', 'images', 'documents'] as const).map((p) => ({ text: t.nav[p], page: `diffalyze/${PAGE_PATHS[p]}` })) }}
+  faqTitle={t.faqTitle} faq={t.faq[page]}>
   {page === 'images' ? <ImageCompare client:load t={t.image} {lang} /> : <TextCompare client:load t={t.app} {lang} documents={page === 'documents'} />}
 
   {page === 'text' && (
@@ -36,11 +34,6 @@ const t = dictionaries[lang];
 </ToolPage>
 
 <style>
-  nav { display: flex; gap: 2px; margin-left: 8px; }
-  nav a { padding: 7px 11px; border-radius: 6px; font-size: 15px; text-decoration: none; }
-  nav a:hover { background: var(--soft); }
-  nav a[aria-current] { font-weight: 600; background: var(--soft); }
-
   .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   article { padding: 28px 28px 44px; }
   article + article { border-left: 1px solid var(--line); }
@@ -50,5 +43,4 @@ const t = dictionaries[lang];
   article p { margin: 0; font-size: 17px; color: var(--muted); }
   .features { border-bottom: 1px solid var(--line); }
   @media (max-width: 900px) { .three { grid-template-columns: minmax(0, 1fr); } article + article { border-left: 0; border-top: 1px solid var(--line); } article { padding: 20px 20px 32px; } }
-  @media (max-width: 700px) { nav { order: 3; width: 100%; margin: 0 0 8px -11px; } nav a { padding-block: 10px; } }
 </style>

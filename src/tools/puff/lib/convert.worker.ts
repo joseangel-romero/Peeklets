@@ -1,3 +1,4 @@
+import { pixelsAreFalse } from '@/lib/pixels';
 import { encode, loadEncoder } from './encode';
 import { fit, type Format } from './formats';
 import { clean, inspect } from './metadata';
@@ -62,14 +63,6 @@ async function png(source: Source, w: number, h: number): Promise<Blob> {
   const bytes = new Uint8Array(await (await ctx.canvas.convertToBlob()).arrayBuffer());
   // Safari adds an Exif block of its own, and Firefox a private one.
   return new Blob([clean(bytes, inspect(bytes)) ?? bytes], { type: 'image/png' });
-}
-
-/** Some browsers protect against tracking by returning false pixels, which would ruin the image. */
-function pixelsAreFalse() {
-  const ctx = canvas(8, 8);
-  ctx.fillStyle = 'rgb(10, 200, 90)';
-  ctx.fillRect(0, 0, 8, 8);
-  return ctx.getImageData(0, 0, 8, 8).data.some((v, i) => Math.abs(v - [10, 200, 90, 255][i % 4]) > 8);
 }
 
 async function convert({ file, format, quality, maxW, maxH, thumb }: ConvertRequest): Promise<ConvertResult> {

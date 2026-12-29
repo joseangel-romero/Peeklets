@@ -91,6 +91,8 @@ export const tools = {
       fr: 'Crée et lit des codes QR qui n’expirent jamais.',
     },
     accepts: ['link', 'image'],
+    ready: true,
+    pages: { image: 'read/' },
   },
   squawk: {
     name: 'Squawk',

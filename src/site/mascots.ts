@@ -35,6 +35,9 @@ export const mascotSvg = (id: ToolId, mood: Mood = 'idle') =>
 export const mascotIcon = (id: ToolId) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 100 100"><style>.mk-happy,.mk-asleep{display:none}.mk-ink{fill:#14171a}</style>${art[id]}</svg>`;
 
+/** Changes the mood of the mascot in the heading of a tool. */
+export const setMood = (mood: Mood) => document.querySelector('.hero .mk')?.setAttribute('data-mood', mood);
+
 /** Makes the pupils of awake mascots follow the pointer. Returns a function that stops it. */
 export function followPointer(root: ParentNode = document): () => void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
