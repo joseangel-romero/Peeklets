@@ -1,0 +1,94 @@
+---
+/** Page of a finished tool: heading with its mascot, the tool itself on squared paper, and questions. */
+import Base from './Base.astro';
+import '@/ui/sheet.css';
+import { pagePath, withBase, type Lang } from './i18n';
+import Mascot from './Mascot.astro';
+import { tools, type ToolId } from './tools';
+
+interface Props {
+  lang: Lang;
+  tool: ToolId;
+  /** Path of the page without the language, such as `diffalyze/images/`. */
+  page: string;
+  meta: { title: string; description: string; h1: string; lead: string };
+  faqTitle: string;
+  faq: string[][];
+  /** Keeps the mascot in sight next to a result, for tools that change its mood. */
+  reacts?: boolean;
+  /** Allows WebAssembly on this page. */
+  wasm?: boolean;
+}
+const { lang, tool, page, meta, faqTitle, faq, reacts, wasm } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication', name: tools[tool].name, description: meta.description, inLanguage: lang,
+      url: new URL(withBase(pagePath(lang, page)), Astro.site).href,
+      applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+    },
+    { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base {lang} {page} {tool} {wasm} image={`${tool}.png`} title={meta.title} description={meta.description} {jsonLd}>
+  <slot name="nav" slot="nav" />
+
+  <div class:list={['hero wrap', { reacts }]}>
+    <div class="rules">
+      <h1>{meta.h1}</h1>
+      <p>{meta.lead}</p>
+      <div class="peek"><Mascot id={tool} /></div>
+    </div>
+  </div>
+  <div class="segments"></div>
+
+  <div class="stage paper" data-tool={tool}>
+    <div class="wrap wide-wrap"><slot /></div>
+  </div>
+
+  <slot name="more" />
+
+  <section class="faq">
+    <h2>{faqTitle}</h2>
+    <div class="wrap"><div class="rules">
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div></div>
+  </section>
+</Base>
+
+<script>
+  import { followPointer } from './mascots';
+  followPointer();
+</script>
+
+<style>
+  :global(.rules) { border-inline: 1px solid var(--line); }
+  .hero .rules { padding: clamp(28px, 5.4vh, 60px) 20px 0; text-align: center; }
+  h1 { margin: 0; font-size: clamp(36px, 4.600vw, 60px); font-weight: 480; line-height: 1.08; letter-spacing: -0.025em; }
+  .hero p { margin: 12px 0 0; font-size: 18px; color: var(--muted); text-wrap: balance; }
+  .peek { width: 116px; margin: 10px auto 0; }
+  .stage { padding-block: clamp(20px, 3.600vh, 40px) clamp(36px, 6vh, 64px); border-bottom: 1px solid var(--line); }
+  .wide-wrap { max-width: 1480px; }
+  /* Once there is a result, the heading steps back to give it room. */
+  :global(main:has([data-mode='result'])) .hero .rules { padding-top: 14px; padding-bottom: 14px; }
+  :global(main:has([data-mode='result'])) h1 { font-size: 24px; letter-spacing: -0.01em; }
+  :global(main:has([data-mode='result'])) .hero :is(p, .peek) { display: none; }
+  :global(main:has([data-mode='result'])) .stage { padding-top: 20px; }
+  :global(main:has([data-mode='result'])) .hero.reacts .rules { display: flex; align-items: flex-end; justify-content: center; gap: 18px; padding-bottom: 0; }
+  :global(main:has([data-mode='result'])) .hero.reacts .peek { display: block; width: 84px; margin: 0; }
+  :global(main:has([data-mode='result'])) .hero.reacts h1 { padding-bottom: 20px; }
+
+  :global(main > section > h2) { margin: 0; padding: clamp(44px, 6vw, 76px) 20px; border-bottom: 1px solid var(--line); font-size: clamp(28px, 3.200vw, 42px); font-weight: 480; letter-spacing: -0.02em; text-align: center; }
+  details { border-bottom: 1px solid var(--line); }
+  details:last-child { border-bottom: 0; }
+  summary { display: flex; justify-content: space-between; gap: 16px; padding: 22px 28px; font-size: 19px; font-weight: 480; list-style: none; cursor: pointer; }
+  summary:hover { background: var(--paper); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font: 400 22px/1.2 var(--mono); color: var(--muted); }
+  details[open] summary::after { content: '−'; }
+  details p { margin: 0; padding: 0 28px 24px; max-width: 74ch; color: var(--muted); font-size: 17px; }
+  @media (max-width: 700px) { summary, details p { padding-inline: 18px; } .hero .rules { padding-top: 26px; } }
+</style>

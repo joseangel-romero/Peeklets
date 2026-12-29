@@ -24,7 +24,7 @@ Peeklets is a website of small tools for everyday files. Each tool does a single
 | Tool | Purpose | Status |
 | --- | --- | --- |
 | Diffalyze | Compares texts, images, PDF and Word documents | Available |
-| [Puff](docs/tools/puff.md) | Shrinks, converts and cleans images | Planned |
+| Puff | Shrinks, converts and cleans images | Available |
 | [Blot](docs/tools/blot.md) | Hides personal data in texts, screenshots and PDFs | Planned |
 | [Sheaf](docs/tools/sheaf.md) | Joins, splits, sorts and rotates PDF pages | Planned |
 | [Comb](docs/tools/comb.md) | Repairs CSV files | Planned |
@@ -53,6 +53,23 @@ The site is available in English, Spanish and French, in light and dark themes, 
 | History | 30 most recent comparisons |
 
 Scanned PDFs without selectable text and legacy `.doc` files are not supported. Document comparison covers text only.
+
+### Puff
+
+- Several images at once, dropped, chosen or pasted.
+- Conversion between JPEG, PNG, WebP and AVIF, with a quality setting, and a maximum width and height.
+- Removal of the location and all other metadata, with the orientation of the photo applied first.
+- File size before and after, and a slider to compare the quality.
+- Download of one image, or of all of them in a ZIP file.
+
+When the format and size stay the same and encoding again would not make a JPEG, PNG or WebP file smaller, Puff removes the metadata and leaves the pixels untouched.
+
+| Item | Limit |
+| --- | --- |
+| Image size | 64 megapixels |
+| Conversion time | 5 minutes per image |
+
+The AVIF encoder is downloaded the first time it is used, and works offline from then on. HEIC and animated images are not supported. Colours are converted to sRGB when an image is encoded again.
 
 ## Privacy and security
 
@@ -140,4 +157,4 @@ Tools must work without a server, an account or third-party requests. The interf
 
 Peeklets is distributed under the [GNU General Public License v3.0](LICENSE).
 
-It relies on [highlight.js](https://highlightjs.org), [PDF.js](https://mozilla.github.io/pdf.js/), [Mammoth](https://github.com/mwilliamson/mammoth.js) and [pixelmatch](https://github.com/mapbox/pixelmatch), and uses the Mona Sans and JetBrains Mono typefaces. Each is subject to its own licence; the build collects the full notices in `licenses.txt`.
+It relies on [highlight.js](https://highlightjs.org), [PDF.js](https://mozilla.github.io/pdf.js/), [Mammoth](https://github.com/mwilliamson/mammoth.js), [pixelmatch](https://github.com/mapbox/pixelmatch), [jSquash](https://github.com/jamsinclair/jSquash) and [client-zip](https://github.com/Touffy/client-zip), and uses the Mona Sans and JetBrains Mono typefaces. Each is subject to its own licence; the build collects the full notices in `licenses.txt`.

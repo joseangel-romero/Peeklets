@@ -469,7 +469,6 @@
   .find input { width: 190px; min-width: 0; padding: 7px 4px; border: 0; background: none; color: var(--ink); font: inherit; }
   .verdict { margin: 0; padding: 72px 24px; text-align: center; font-size: clamp(24px, 3vw, 36px); font-weight: 750; letter-spacing: -0.02em; }
   .stale { opacity: 0.6; }
-  .alert { margin: 0; padding: 12px 18px; background: var(--del-bg); color: var(--ink); }
 
   fieldset { margin: 0; padding: 8px; border: 0; }
   fieldset + fieldset { border-top: 1px solid var(--line); }

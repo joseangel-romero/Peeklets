@@ -8,7 +8,8 @@ export default defineConfig({
   webServer: { command: 'npm run preview -- --port 4321 --ignore-lock', url, reuseExistingServer: !process.env.CI },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    // By default, Firefox opens the WebP and AVIF images it has just saved, and the test loses the download.
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], launchOptions: { firefoxUserPrefs: { 'browser.download.viewableInternally.enabledTypes': '' } } } },
     { name: 'webkit', use: { ...devices['Desktop Safari'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] }, grep: /home\.spec|@phone/ },
   ],

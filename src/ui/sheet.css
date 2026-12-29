@@ -1,0 +1,43 @@
+/* The sheet every finished tool works on: bar, empty state, pictures and footer. */
+/* After base wherever the bundler puts this file; styles of a tool still win. */
+@layer base, sheet;
+@layer sheet {
+:root { --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace; }
+body { font-size: 16px; }
+:focus-visible { outline-color: var(--brand); }
+
+/* One sheet with a coloured edge. */
+.tool { --edge: var(--tool); border: 1px solid var(--line-strong); border-left: 5px solid var(--edge); border-bottom: 5px solid var(--edge); border-radius: 10px; background: var(--bg); }
+.sheet { overflow: clip; animation: rise 0.25s ease-out; }
+@keyframes rise { from { opacity: 0; } }
+.bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 10px; border-bottom: 1px solid var(--line); border-radius: 6px 10px 0 0; background: var(--bg); }
+.bar .end { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.tool .foot { display: flex; align-items: center; gap: 4px; padding: 10px 12px 10px 8px; border-top: 1px solid var(--line); }
+.tool .foot .primary { min-height: 46px; margin-left: auto; padding-inline: 22px; font-size: 16px; }
+.alert { margin: 0; padding: 12px 20px; background: light-dark(#ffecea, #361a1b); }
+
+.empty { position: absolute; inset: 58px 20px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; pointer-events: none; }
+.empty p { margin: 0; color: var(--muted); font-size: 17px; }
+.empty .btn { pointer-events: auto; }
+.tool .tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 8px; background: var(--soft); }
+
+/* A button that opens the file chooser. */
+.picker { position: relative; cursor: pointer; }
+.picker input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.picker:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Pictures on a chequered board that shows transparency. */
+.view { padding: 24px; background: var(--soft); overflow: auto; }
+.canvas { position: relative; margin-inline: auto; background: repeating-conic-gradient(var(--line) 0 25%, var(--bg) 0 50%) 0 0 / 18px 18px; }
+.canvas img { position: absolute; left: 0; top: 0; display: block; height: auto; }
+
+@media (max-width: 700px) {
+  .seg button { padding-inline: 9px; }
+  .bar { position: static; }
+  .bar .end { margin-left: 0; flex-wrap: wrap; }
+  .empty { gap: 9px; } .tool .tile { width: 40px; height: 40px; }
+  .tool .foot { flex-wrap: wrap; justify-content: center; padding: 10px; }
+  .tool .foot .primary { order: -1; width: 100%; min-height: 54px; }
+  .view { padding: 10px; }
+}
+}

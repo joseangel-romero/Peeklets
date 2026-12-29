@@ -28,6 +28,8 @@ export default defineConfig({
     licenses(),
     offline(),
   ],
+  // Workers load their large libraries on demand, which needs modules.
+  vite: { worker: { format: 'es' }, optimizeDeps: { exclude: ['@jsquash/avif', '@jsquash/jpeg', '@jsquash/webp'] } },
   security: {
     // Enforces the privacy promise: a page may only talk to its own origin.
     csp: {

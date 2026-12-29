@@ -21,6 +21,8 @@ export default () => ({
       };
       for (const name of Object.keys((await json('package.json')).dependencies)) await visit(name);
       const notices = [...found].sort(([a], [b]) => a.localeCompare(b)).map(([, text]) => text);
+      // The @jsquash packages contain these libraries but not their notices.
+      notices.push((await readFile(new URL('./encoders.txt', import.meta.url), 'utf8')).trim());
       await writeFile(`${fileURLToPath(dir)}licenses.txt`, `Peeklets uses the following third-party software and fonts.\n\n${notices.join(`\n\n${'-'.repeat(80)}\n\n`)}\n`);
     },
   },

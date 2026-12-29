@@ -15,7 +15,8 @@ export default () => ({
       const assets = new Map();
       for (const name of await readdir(`${out}_astro`)) {
         // Large libraries and rarely used alphabets are stored on first use instead.
-        if ((await stat(`${out}_astro/${name}`)).size > 250_000 || /cyrillic|greek|vietnamese/.test(name)) continue;
+        // The JPEG and WebP encoders are small enough to keep; the AVIF one is not.
+        if ((await stat(`${out}_astro/${name}`)).size > (name.endsWith('.wasm') ? 400_000 : 250_000) || /cyrillic|greek|vietnamese/.test(name)) continue;
         assets.set(name, /\.(js|mjs|css)$/.test(name) ? await readFile(`${out}_astro/${name}`, 'utf8') : '');
       }
       /** Every asset a text mentions, directly or through another asset. */

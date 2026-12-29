@@ -30,7 +30,7 @@ test('filters tools and opens Diffalyze on the right page', async ({ page }) => 
   const button = page.getByRole('button', { name: 'An image' });
   await button.click();
   expect(await visibleTiles(page)).toEqual(['Diffalyze', 'Puff', 'Blot', 'Quirk']);
-  await expect(page.getByRole('status')).toHaveText('4 tools for this, 1 ready to use.');
+  await expect(page.getByRole('status')).toHaveText('4 tools for this, 2 ready to use.');
   await expect(page.getByRole('link', { name: 'Open Diffalyze' })).toHaveAttribute('href', /\/diffalyze\/images\/$/);
   await button.click();
   await expect(page.locator('.tile:visible')).toHaveCount(9);

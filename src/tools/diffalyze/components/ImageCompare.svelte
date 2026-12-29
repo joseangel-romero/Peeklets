@@ -2,12 +2,13 @@
   import { onDestroy, onMount } from 'svelte';
   import { fill, withBase, type Dict } from '../i18n';
   import { imageJob } from '../lib/tasks';
+  import CompareSlider, { type Picture as Shown } from '@/ui/CompareSlider.svelte';
   import Icon from '@/ui/Icon.svelte';
 
   let { t, lang }: { t: Dict['image']; lang: string } = $props();
 
   type Side = 'a' | 'b';
-  interface Picture { name: string; url: string; el: HTMLImageElement; w: number; h: number }
+  interface Picture extends Shown { el: HTMLImageElement }
   const MODES = ['slider', 'overlay', 'difference', 'side'] as const;
   const MAX_PIXELS = 25_000_000;
 
@@ -154,7 +155,7 @@
     <div class="sheet">
     <div class="names">
       {#each ['a', 'b'] as const as side}
-        <div><span class="dot {side}">{both[side].name}</span><span class="size">{size(both[side])}</span>{@render picker(side, t.replace, 'btn pick')}</div>
+        <div><span class="dot {side}">{both[side].name}</span><span class="size">{size(both[side])}</span>{@render picker(side, t.replace, 'btn picker')}</div>
       {/each}
     </div>
     {#if both.a.w !== both.b.w || both.a.h !== both.b.h}<p class="note">{fill(t.sizes, { a: size(both.a), b: size(both.b) })}</p>{/if}
@@ -166,14 +167,11 @@
         <div class="canvas" style:aspect-ratio="{width} / {height}" style:width={full ? `${width}px` : `min(100%, ${(70 * width) / height}vh, ${width * 2}px)`}>
           {#if mode === 'difference'}
             {#if result}<img src={result.url} alt={t.difference} style:width="100%" />{/if}
+          {:else if mode === 'slider'}
+            <CompareSlider a={both.a} b={both.b} label={t.position} bind:position />
           {:else}
-            <img src={both.a.url} alt={both.a.name} style:width="{(both.a.w / width) * 100}%" style:clip-path={mode === 'slider' ? `inset(0 calc(100% - ${(position * width) / both.a.w}%) 0 0)` : 'none'} />
-            <img src={both.b.url} alt={both.b.name} style:width="{(both.b.w / width) * 100}%" style:opacity={mode === 'overlay' ? opacity / 100 : 1}
-              style:clip-path={mode === 'slider' ? `inset(0 0 0 ${(position * width) / both.b.w}%)` : 'none'} />
-            {#if mode === 'slider'}
-              <div class="divider" style:left="{position}%"><span><Icon name="swap" size={16} /></span></div>
-              <input class="drag" type="range" min="0" max="100" step="0.1" aria-label={t.position} bind:value={position} />
-            {/if}
+            <img src={both.a.url} alt={both.a.name} style:width="{(both.a.w / width) * 100}%" />
+            <img src={both.b.url} alt={both.b.name} style:width="{(both.b.w / width) * 100}%" style:opacity={opacity / 100} />
           {/if}
         </div>
       {/if}
@@ -195,7 +193,7 @@
         <section class={['card', side, dragging === side && 'over']}>
           <header>
             <span class="dot {side}">{pics[side]?.name ?? t[side === 'a' ? 'original' : 'changed']}</span>
-            {#if pics[side]}{@render picker(side, t.replace, 'btn pick')}{/if}
+            {#if pics[side]}{@render picker(side, t.replace, 'btn picker')}{/if}
           </header>
           {#if pics[side]}
             <img src={pics[side]!.url} alt={pics[side]!.name} />
@@ -203,7 +201,7 @@
             <div class="empty">
               <span class="tile"><Icon name="image" size={24} /></span>
               <p>{t.drop}</p>
-              {@render picker(side, t.choose, 'btn line pick')}
+              {@render picker(side, t.choose, 'btn line picker')}
             </div>
           {/if}
         </section>
@@ -215,26 +213,16 @@
 
 <style>
   .result { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .alert, .note { margin: 0; padding: 12px 20px; border-bottom: 1px solid var(--line); }
-  .alert { background: var(--del-bg); } .note { color: var(--muted); }
+  .alert { border-bottom: 1px solid var(--line); }
+  .note { margin: 0; padding: 12px 20px; border-bottom: 1px solid var(--line); color: var(--muted); }
   .names { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
   .names > div { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 4px 20px; }
   .names > div + div { border-left: 1px solid var(--line); }
   .size { color: var(--muted); font-size: 14px; white-space: nowrap; flex: 1; }
-  .pick { position: relative; cursor: pointer; }
-  .pick input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; }
-  .pick:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
 
   .card img { flex: 1; min-height: 0; max-width: calc(100% - 40px); object-fit: contain; margin: 8px 20px 20px; }
 
-  .view { padding: 24px; background: var(--soft); overflow: auto; }
   .view.full { max-height: 82vh; }
-  .canvas { position: relative; margin-inline: auto; background: repeating-conic-gradient(var(--line) 0 25%, var(--bg) 0 50%) 0 0 / 18px 18px; }
-  .canvas img { position: absolute; left: 0; top: 0; display: block; height: auto; }
-  .divider { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45); pointer-events: none; }
-  .divider span { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 38px; height: 38px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: #17191c; box-shadow: 0 1px 6px rgb(0 0 0 / 0.4); }
-  .drag { position: absolute; inset: 0 -8px; width: calc(100% + 16px); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-  .canvas:has(.drag:focus-visible) .divider span { outline: 3px solid var(--ink); outline-offset: 2px; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .pair div { min-width: 0; overflow: auto; }
   .pair img { max-width: 100%; display: block; margin-inline: auto; }
@@ -245,6 +233,6 @@
   @media (max-width: 700px) {
     .names { grid-template-columns: 1fr; }
     .names > div + div { border-left: 0; border-top: 1px solid var(--line); }
-    .view { padding: 10px; } .pair { gap: 8px; }
+    .pair { gap: 8px; }
   }
 </style>

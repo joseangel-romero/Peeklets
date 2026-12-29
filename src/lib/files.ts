@@ -101,8 +101,8 @@ async function readPdf(data: ArrayBuffer): Promise<string> {
   return out.join('\n');
 }
 
-export function download(content: string, name: string, type = 'text/plain') {
-  const url = URL.createObjectURL(new Blob([content], { type: `${type};charset=utf-8` }));
+export function download(content: string | Blob, name: string, type = 'text/plain') {
+  const url = URL.createObjectURL(content instanceof Blob ? content : new Blob([content], { type: `${type};charset=utf-8` }));
   const link = document.createElement('a');
   link.href = url;
   link.download = name;

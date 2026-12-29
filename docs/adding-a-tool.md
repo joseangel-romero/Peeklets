@@ -8,15 +8,16 @@ Peeklets is a single website. Each tool is a module with its own address, `/<id>
 2. Create the module from the template:
 
    ```bash
-   npm run new puff
+   npm run new blot
    npm run dev
    ```
 
-   This creates `src/tools/puff/Tool.svelte` and the page `src/pages/[...lang]/puff.astro`.
+   This creates `src/tools/blot/Tool.svelte` and the page `src/pages/[...lang]/blot.astro`.
 3. Build the tool in `src/tools/<id>/`. Logic goes in separate `.ts` files, with its tests in `src/tools/<id>/tests/`.
 4. Add browser tests in `e2e/<id>.spec.ts`.
-5. To launch it, set `ready: true` in `src/site/tools.ts`. The home page wakes its mascot and links to it. Until then its page can be visited, but it is not linked, listed in the sitemap or indexed.
-6. Update its status in the README and delete its brief.
+5. Replace the page of the template with `ToolPage`, which adds the questions and the data for search engines, and save its picture for shared links in `public/og/<id>.png` (1200 × 630).
+6. To launch it, set `ready: true` in `src/site/tools.ts`. The home page wakes its mascot and links to it. Until then its page can be visited, but it is not linked, listed in the sitemap or indexed.
+7. Describe it in the README, update its status there and delete its brief.
 
 A tool that is not planned yet also needs an entry in `src/site/tools.ts`, a mascot in `src/site/mascots.ts` and its colour in `src/site/mascots.css`.
 
@@ -36,6 +37,8 @@ Available for reuse:
 
 - `lib/files.ts`: reads text, PDF and Word files, and downloads files.
 - `lib/latest-job.ts`: runs jobs in a Web Worker, with cancellation and a time limit.
+- `site/ToolPage.astro`: the finished page of a tool, with its heading, mascot, squared paper and questions. It brings `ui/sheet.css`, with the sheet, bar, empty state and footer. With `reacts`, the mascot stays in sight next to a result.
+- `ui/CompareSlider.svelte`: two images with a divider to drag.
 - `ui/Icon.svelte`, `ui/Menu.svelte` and the classes in `ui/global.css`: `.btn`, `.btn.line`, `.btn.primary`, `.btn.icon`, `.seg`, `.check`.
 
 ## Requirements
@@ -48,8 +51,9 @@ Available for reuse:
 - It supports light and dark themes, keyboard use, and screens from 360 px wide.
 - Large libraries are loaded with `import()` when needed, not when the page opens.
 - Browser storage keys start with `peeklets:<id>:`.
-- If it uses WebAssembly, its page passes `wasm` to `Base`. Other pages are not affected.
-- Offline use is automatic: each visitor stores only the sections they open.
+- If it uses WebAssembly, its page passes `wasm` to `ToolPage` or `Base`. Other pages are not affected.
+- Offline use is automatic: each visitor stores only the sections they open. Files over 250 KB, or 400 KB for WebAssembly, are stored the first time they are used, so the tool must explain when one is missing.
+- The build collects the licences of the npm packages. If a package contains other libraries without their notices, add them to `integrations/encoders.txt`.
 - If it stores new data, describe it in `src/site/privacy.ts`.
 
 ## Mascots

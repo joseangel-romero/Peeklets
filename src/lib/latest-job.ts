@@ -11,6 +11,13 @@ export class LatestJob<In, Out> {
 
   constructor(private spawn: () => Worker, private limitMs: number) {}
 
+  /** Drops the job in progress, if any, and frees the worker. */
+  stop() {
+    this.cancel?.();
+    this.worker?.terminate();
+    this.worker = null;
+  }
+
   run(input: In): Promise<Out | null> {
     this.cancel?.();
     const worker = (this.worker ??= this.spawn());

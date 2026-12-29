@@ -36,6 +36,7 @@ export const tools = {
       fr: 'Allège, convertit et nettoie les images avant de les envoyer ou de les publier.',
     },
     accepts: ['image'],
+    ready: true,
   },
   blot: {
     name: 'Blot',
