@@ -82,6 +82,7 @@ export const tools = {
       fr: 'Trouve une heure raisonnable pour se réunir entre plusieurs pays.',
     },
     accepts: ['meeting'],
+    ready: true,
   },
   quirk: {
     name: 'Quirk',

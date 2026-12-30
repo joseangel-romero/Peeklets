@@ -1,0 +1,8 @@
+import type { Lang } from '@/site/i18n';
+import en, { type Dict } from './en';
+import es from './es';
+import fr from './fr';
+
+export { fill } from '@/site/i18n';
+export type { Dict };
+export const dictionaries: Record<Lang, Dict> = { en, es, fr };

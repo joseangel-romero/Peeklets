@@ -27,11 +27,11 @@ Peeklets is a website of small tools for everyday files. Each tool does a single
 | Diffalyze | Compares texts, images, PDF and Word documents | Available |
 | Puff | Shrinks, converts and cleans images | Available |
 | Quirk | Creates and reads QR codes | Available |
+| Hoot | Finds a meeting time across countries | Available |
 | [Blot](docs/tools/blot.md) | Hides personal data in texts, screenshots and PDFs | Planned |
 | [Sheaf](docs/tools/sheaf.md) | Joins, splits, sorts and rotates PDF pages | Planned |
 | [Comb](docs/tools/comb.md) | Repairs CSV files | Planned |
 | [Braces](docs/tools/braces.md) | Tidies, checks and converts JSON | Planned |
-| [Hoot](docs/tools/hoot.md) | Finds a meeting time across countries | Planned |
 | [Squawk](docs/tools/squawk.md) | Turns audio into text | Planned |
 
 The home page suggests the right tool for what the user has at hand, or for a file dropped on the page. Only the name and type of the file are checked.
@@ -86,6 +86,22 @@ The AVIF encoder is downloaded the first time it is used, and works offline from
 | Codes read from an image | 20 |
 
 The check simulates a small, blurred picture of the code; it does not replace a test with a phone before printing. Codes lighter than their background can be read, but not created. Live video and barcodes are not supported.
+
+### Hoot
+
+- Search by city or country in the three languages, with more than 200 cities and the other time zones that the browser knows.
+- The hours of each city side by side, with working hours, nights and days off marked.
+- The working hours that everyone shares or, when there are none, the most reasonable time.
+- Links that contain the meeting, and a calendar file (`.ics`).
+
+Times are always calculated for the chosen date, so they are right when some countries have changed their clocks and others have not. The clock change rules come from the browser.
+
+| Item | Limit |
+| --- | --- |
+| Cities | 12 |
+| Start time | Every 30 minutes |
+
+Working hours are the same for every city. Public holidays are not taken into account.
 
 ## Privacy and security
 

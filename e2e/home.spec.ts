@@ -34,7 +34,7 @@ test('filters tools and opens Diffalyze on the right page', async ({ page }) => 
   await expect(page.getByRole('link', { name: 'Open Diffalyze' })).toHaveAttribute('href', /\/diffalyze\/images\/$/);
   await button.click();
   await expect(page.locator('.tile:visible')).toHaveCount(9);
-  await page.getByRole('button', { name: 'A meeting' }).click();
+  await page.getByRole('button', { name: 'A recording' }).click();
   await expect(page.getByRole('status')).toHaveText('1 tool for this, still under construction.');
   await page.getByRole('button', { name: 'Show all' }).click();
   await expect(page.locator('.tile:visible')).toHaveCount(9);
