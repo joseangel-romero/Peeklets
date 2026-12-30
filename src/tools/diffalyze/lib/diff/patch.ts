@@ -1,4 +1,4 @@
-import { Interner, matchSequences } from './sequence';
+import { Interner, matchSequences } from '@/lib/sequence';
 
 const CONTEXT = 3;
 

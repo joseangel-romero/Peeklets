@@ -4,7 +4,7 @@
   import { applyHunk, DEFAULT_OPTIONS, replaceLine, splitLines, type DiffResult } from '../lib/diff';
   import { createPatch } from '../lib/diff/patch';
   import { EXAMPLE_A, EXAMPLE_B } from '../lib/example';
-  import { download, FileError, readFileAsText } from '@/lib/files';
+  import { isLarge, download, FileError, readFileAsText } from '@/lib/files';
   import type { LineToken } from '../lib/highlight';
   import { saveHistory, type HistoryEntry } from '../lib/history';
   import { createReport } from '../lib/report';
@@ -20,8 +20,6 @@
 
   type Side = 'a' | 'b';
   const SETTINGS = 'peeklets:diffalyze:settings';
-  /** Browsers freeze for seconds when a textarea holds this much, so show a preview instead. */
-  const isLarge = (value: string) => value.length > 200_000 || (value.length > 5_000 && value.split('\n', 5_001).length > 5_000);
   const LANGUAGES = ['bash', 'c', 'cpp', 'csharp', 'css', 'diff', 'go', 'graphql', 'ini', 'java', 'javascript', 'json', 'kotlin', 'less', 'lua', 'makefile', 'markdown', 'objectivec', 'perl', 'php', 'python', 'r', 'ruby', 'rust', 'scss', 'sql', 'swift', 'typescript', 'vbnet', 'xml', 'yaml'];
 
   let text = $state({ a: '', b: '' });

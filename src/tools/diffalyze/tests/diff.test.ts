@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { applyHunk, DEFAULT_OPTIONS, diffTexts, type DiffOptions, type Range } from '../lib/diff';
 import { createPatch } from '../lib/diff/patch';
-import { matchSequences } from '../lib/diff/sequence';
+import { matchSequences } from '@/lib/sequence';
 
 const diff = (a: string, b: string, opts: Partial<DiffOptions> = {}) =>
   diffTexts(a, b, { ...DEFAULT_OPTIONS, ...opts });

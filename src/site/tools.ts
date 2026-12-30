@@ -73,6 +73,7 @@ export const tools = {
       fr: 'Range, vérifie et convertit le JSON, et explique les erreurs simplement.',
     },
     accepts: ['json'],
+    ready: true,
   },
   hoot: {
     name: 'Hoot',

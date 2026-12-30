@@ -1,4 +1,4 @@
-import { Interner, matchSequences } from './sequence';
+import { Interner, matchSequences } from '@/lib/sequence';
 import type { DiffOptions, Range } from './types';
 
 interface Token { from: number; to: number; key: string }

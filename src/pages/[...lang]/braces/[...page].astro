@@ -1,0 +1,25 @@
+---
+import '@fontsource-variable/jetbrains-mono/index.css';
+import ToolPage from '@/site/ToolPage.astro';
+import { langParam, LANGS, type Lang } from '@/site/i18n';
+import Compare from '@/tools/braces/components/Compare.svelte';
+import Tidy from '@/tools/braces/components/Tidy.svelte';
+import { dictionaries, PAGE_PATHS, type PageId } from '@/tools/braces/i18n';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => (Object.keys(PAGE_PATHS) as PageId[]).map((page) => ({
+    params: { lang: langParam(lang), page: PAGE_PATHS[page].replace(/\/$/, '') || undefined },
+    props: { lang, page },
+  })));
+}
+interface Props { lang: Lang; page: PageId }
+const { lang, page } = Astro.props;
+const t = dictionaries[lang];
+---
+<ToolPage {lang} tool="braces" page={`braces/${PAGE_PATHS[page]}`} meta={t.pages[page]}
+  nav={{ label: t.nav.menu, links: (['tidy', 'compare'] as const).map((p) => ({ text: t.nav[p], page: `braces/${PAGE_PATHS[p]}` })) }}
+  faqTitle={t.faqTitle} faq={t.faq[page]} reacts>
+  {page === 'compare'
+    ? <Compare client:load t={t.compare} source={t.source} error={t.error} {lang} />
+    : <Tidy client:load t={t.tidy} source={t.source} error={t.error} {lang} />}
+</ToolPage>

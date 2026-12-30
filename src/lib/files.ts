@@ -6,6 +6,9 @@ export class FileError extends Error {
 
 const MAX_BYTES = 25 * 1024 * 1024;
 
+/** Browsers freeze for seconds when a textarea holds this much, so tools show a preview instead. */
+export const isLarge = (text: string) => text.length > 200_000 || (text.length > 5_000 && text.split('\n', 5_001).length > 5_000);
+
 export interface LoadedText { text: string; name: string }
 
 export async function readFileAsText(file: File): Promise<LoadedText> {

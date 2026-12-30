@@ -1,0 +1,85 @@
+import type { Dict } from './en';
+
+const es: Dict = {
+  nav: { menu: 'Herramientas', tidy: 'Ordenar', compare: 'Comparar' },
+  pages: {
+    tidy: {
+      title: 'Formatear, validar y convertir JSON a CSV, gratis | Braces',
+      description: 'Pega un JSON para darle formato, recorrerlo como un árbol, ver sus errores explicados con palabras sencillas o pasarlo a CSV. No sale de tu dispositivo.',
+      h1: 'Pon en orden tu JSON',
+      lead: 'Le da formato, explica sus errores y lo convierte en tabla. No sale de tu dispositivo.',
+    },
+    compare: {
+      title: 'Comparar dos JSON sin importar el orden de las claves | Braces',
+      description: 'Mira qué cambia de verdad entre dos documentos JSON, sin importar el orden de las claves ni los espacios. Gratis y sin que salga nada de tu dispositivo.',
+      h1: 'Compara dos JSON',
+      lead: 'Solo lo que cambia de verdad, sin importar el orden de las claves.',
+    },
+  },
+  source: {
+    label: 'JSON', first: 'Original', second: 'Modificado', hint: 'Pega o suelta aquí tu JSON', open: 'Abrir archivo', clear: 'Borrar', preview: 'El archivo es demasiado grande para editarlo aquí. Este es el principio.',
+    tooLarge: '{name} es demasiado grande. El límite es de 25 MB.', unreadable: 'No se ha podido leer {name} como texto.',
+  },
+  error: {
+    place: 'Línea {line}, columna {column}', go: 'Ir al error',
+    problems: {
+      end: 'Aquí no hay ningún JSON, solo espacios.',
+      value: 'Aquí se esperaba un valor, pero hay «{found}».',
+      extra: 'El JSON ya había terminado, pero detrás hay algo más: «{found}».',
+      lines: 'Hay varios JSON seguidos. Si es un registro o un archivo JSON Lines, cada línea es un documento aparte: revísalas de una en una, o ponlas en una lista con [ ] y comas.',
+      trailingComma: 'Sobra la coma antes de «{found}». El último elemento no la lleva.',
+      extraComma: 'Sobra una coma, o falta un valor antes de ella.',
+      missingComma: 'Falta una coma antes de «{found}».',
+      missingColon: 'Faltan los dos puntos después de la clave «{found}».',
+      missingValue: 'La clave «{found}» no tiene valor.',
+      key: 'Aquí se esperaba el nombre de una clave, entre comillas dobles, pero hay «{found}».',
+      singleQuotes: 'JSON solo acepta comillas dobles ("), no simples (\').',
+      curlyQuotes: 'Es una comilla tipográfica ({found}), como las que ponen los procesadores de texto. JSON necesita la recta (").',
+      unquotedKey: 'La clave «{found}» necesita comillas dobles: "{found}".',
+      unquotedText: 'El texto «{found}» necesita comillas dobles.',
+      comment: 'JSON no admite comentarios. Quítalo.',
+      python: '«{found}» está escrito como en Python. En JSON es {fix}.',
+      notJson: '«{found}» no existe en JSON. Usa null o un texto entre comillas.',
+      openText: 'El texto que empieza aquí no tiene comilla de cierre.',
+      lineBreak: 'Un texto no puede contener un salto de línea. Escribe \\n en su lugar.',
+      control: 'Un texto no puede contener este carácter invisible ({found}). Para un tabulador, escribe \\t.',
+      escape: '«{found}» no es válido dentro de un texto. Para escribir una barra invertida, pon dos: \\\\.',
+      number: '«{found}» no es un número válido. No puede empezar por ceros, por + ni por un punto. Si es una fecha o un código, ponlo entre comillas.',
+      mismatch: 'Este «{found}» no corresponde al que se abrió en la línea {line}.',
+      unclosed: 'El «{found}» abierto en la línea {line} no se cierra nunca.',
+      tooDeep: 'Hay más de {found} niveles, uno dentro de otro.',
+    },
+  },
+  tidy: {
+    view: 'Vista', tree: 'Árbol', formatted: 'Con formato', minified: 'Compacto', csv: 'CSV',
+    indent: 'Sangría', spaces: '{n} espacios', tab: 'Tabulador', sort: 'Ordenar claves',
+    list: 'Lista', whole: 'todo el documento', separator: 'Separador', comma: 'Coma', semicolon: 'Punto y coma',
+    expand: 'Desplegar todo', collapse: 'Plegar', items: '{n} elementos', item: '1 elemento', more: 'Mostrar {n} más',
+    partLines: 'Solo se muestra el principio. Al copiar o descargar se incluye todo.', partRows: '{n} filas y {m} columnas. Se muestran las primeras {shown} filas.', rows: '{n} filas y {m} columnas.',
+    noList: 'Aquí no hay ninguna lista que convertir en tabla.', tooWide: 'Esta lista tiene demasiadas columnas distintas para una tabla.',
+    repeated: 'Claves repetidas: {names}. La mayoría de los programas solo conserva la última.',
+    rounded: 'Hay números tan largos que muchos programas los redondean, como {number}. Braces los conserva enteros.',
+    waiting: 'El resultado aparecerá aquí', copy: 'Copiar', copied: 'Copiado', copyFailed: 'El navegador ha bloqueado el acceso al portapapeles.', download: 'Descargar', example: 'Probar un ejemplo',
+  },
+  compare: {
+    waiting: 'Rellena los dos lados para ver qué cambia.', errorFirst: 'El original tiene un error', errorSecond: 'El modificado tiene un error',
+    same: 'Dicen lo mismo.', sameHint: 'Puede que cambien los espacios, el orden de las claves o la forma de escribir un número.', one: '1 diferencia', many: '{n} diferencias',
+    added: 'Añadido', removed: 'Eliminado', changed: 'Cambiado', root: 'todo el documento', before: 'Antes', after: 'Después', more: 'Mostrar {n} más', swap: 'Intercambiar', example: 'Probar un ejemplo', clear: 'Borrar',
+  },
+  faqTitle: 'Preguntas',
+  faq: {
+    tidy: [
+      ['¿Se envía mi JSON a algún sitio?', 'No. Se procesa en tu navegador, y no se envía ni se guarda. Solo se recuerdan tus preferencias, como la sangría.'],
+      ['¿Cambia mis datos?', 'No. Los números y textos se conservan tal como estaban escritos, incluso los números con tantas cifras que otras herramientas los redondean.'],
+      ['¿Puede corregir los errores por mí?', 'No. Te enseña dónde está el primero y cómo resolverlo, pero el cambio lo haces tú, para que nada se altere sin que lo sepas.'],
+      ['¿Cómo se convierte el JSON en CSV?', 'Cada elemento de la lista es una fila, y cada valor que contiene, una columna, como direccion.ciudad. Las listas dentro de un elemento se quedan en una celda, como JSON.'],
+      ['¿Por qué algunas celdas del CSV empiezan por un apóstrofo?', 'Las hojas de cálculo ejecutan como fórmulas los textos que empiezan por =, +, - o @, y eso puede ser peligroso. El apóstrofo lo evita.'],
+    ],
+    compare: [
+      ['¿Qué cuenta como diferencia?', 'Los valores que cambian, y las claves o elementos que aparecen o desaparecen. No cuentan los espacios, el orden de las claves ni las distintas formas de escribir el mismo número o carácter.'],
+      ['¿Importa el orden de las listas?', 'Sí, porque en JSON tiene significado. Si se añade un elemento en medio, Braces reconoce los que van detrás.'],
+      ['¿Se envía mi JSON a algún sitio?', 'No. Los dos documentos se comparan en tu navegador, y no se envían ni se guardan.'],
+    ],
+  },
+};
+export default es;

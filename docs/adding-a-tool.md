@@ -36,6 +36,7 @@ A tool that is not planned yet also needs an entry in `src/site/tools.ts`, a mas
 Available for reuse:
 
 - `lib/files.ts`: reads text, PDF and Word files, and downloads files.
+- `lib/sequence.ts`: finds what two lists have in common, to compare them.
 - `lib/latest-job.ts`: runs jobs in a Web Worker, with cancellation and a time limit.
 - `site/ToolPage.astro`: the finished page of a tool, with its heading, mascot, squared paper and questions. It brings `ui/sheet.css`, with the sheet, bar, empty state and footer. With `reacts`, the mascot stays in sight next to a result. With `nav`, it links the pages of a tool that has several.
 - `ui/sheet.css` also has the area for dropping a file (`.drop`), the outline while dragging (`.over`) and a short message (`.toast`).

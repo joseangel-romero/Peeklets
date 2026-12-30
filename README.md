@@ -28,10 +28,10 @@ Peeklets is a website of small tools for everyday files. Each tool does a single
 | Puff | Shrinks, converts and cleans images | Available |
 | Quirk | Creates and reads QR codes | Available |
 | Hoot | Finds a meeting time across countries | Available |
+| Braces | Tidies, checks and converts JSON | Available |
 | [Blot](docs/tools/blot.md) | Hides personal data in texts, screenshots and PDFs | Planned |
 | [Sheaf](docs/tools/sheaf.md) | Joins, splits, sorts and rotates PDF pages | Planned |
 | [Comb](docs/tools/comb.md) | Repairs CSV files | Planned |
-| [Braces](docs/tools/braces.md) | Tidies, checks and converts JSON | Planned |
 | [Squawk](docs/tools/squawk.md) | Turns audio into text | Planned |
 
 The home page suggests the right tool for what the user has at hand, or for a file dropped on the page. Only the name and type of the file are checked.
@@ -102,6 +102,21 @@ Times are always calculated for the chosen date, so they are right when some cou
 | Start time | Every 30 minutes |
 
 Working hours are the same for every city. Public holidays are not taken into account.
+
+### Braces
+
+- Formatted and minified JSON, with a choice of indent and sorted keys, and a tree to explore it.
+- The first mistake explained in plain words, with its line and column.
+- Numbers and texts are kept as written, including long numbers that other tools round. Repeated keys are pointed out.
+- Comparison of two documents regardless of key order.
+- Conversion of a list to CSV, with a column for each value inside its items. Cells that a spreadsheet would run as a formula are neutralised.
+
+| Item | Limit |
+| --- | --- |
+| File size | 25 MB; over 200,000 characters, the text is shown but not edited |
+| Depth | 500 levels |
+
+JSON with comments and JSON Lines are explained as mistakes, not converted. Mistakes are not corrected automatically.
 
 ## Privacy and security
 

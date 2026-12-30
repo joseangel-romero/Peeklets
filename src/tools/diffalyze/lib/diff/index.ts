@@ -1,5 +1,5 @@
 import { diffInline } from './inline';
-import { Interner, matchSequences, type Match } from './sequence';
+import { Interner, matchSequences, type Match } from '@/lib/sequence';
 import type { DiffOptions, DiffResult, Hunk, Row } from './types';
 
 export * from './types';

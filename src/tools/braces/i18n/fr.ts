@@ -1,0 +1,85 @@
+import type { Dict } from './en';
+
+const fr: Dict = {
+  nav: { menu: 'Outils', tidy: 'Ranger', compare: 'Comparer' },
+  pages: {
+    tidy: {
+      title: 'Formater, vérifier et convertir du JSON en CSV, gratuit | Braces',
+      description: 'Collez du JSON pour le formater, le parcourir en arbre, comprendre ses erreurs avec des mots simples ou le convertir en CSV. Il reste sur votre appareil.',
+      h1: 'Mettez de l’ordre dans votre JSON',
+      lead: 'Le formate, explique ses erreurs et le transforme en tableau. Il reste sur votre appareil.',
+    },
+    compare: {
+      title: 'Comparer deux JSON sans tenir compte de l’ordre des clés | Braces',
+      description: 'Voyez ce qui change vraiment entre deux documents JSON, quels que soient l’ordre des clés et les espaces. Gratuit, et rien ne quitte votre appareil.',
+      h1: 'Comparez deux JSON',
+      lead: 'Seulement ce qui change vraiment, quel que soit l’ordre des clés.',
+    },
+  },
+  source: {
+    label: 'JSON', first: 'Original', second: 'Modifié', hint: 'Collez ou déposez votre JSON ici', open: 'Ouvrir un fichier', clear: 'Effacer', preview: 'Le fichier est trop volumineux pour être modifié ici. En voici le début.',
+    tooLarge: '{name} est trop volumineux. La limite est de 25 Mo.', unreadable: '{name} n’a pas pu être lu comme du texte.',
+  },
+  error: {
+    place: 'Ligne {line}, colonne {column}', go: 'Aller à l’erreur',
+    problems: {
+      end: 'Il n’y a pas de JSON ici, seulement des espaces.',
+      value: 'Une valeur était attendue ici, mais il y a « {found} ».',
+      extra: 'Le JSON était déjà terminé, mais il y a autre chose après : « {found} ».',
+      lines: 'Il y a plusieurs JSON à la suite. S’il s’agit d’un journal ou d’un fichier JSON Lines, chaque ligne est un document à part : vérifiez-les un par un, ou mettez-les dans une liste avec [ ] et des virgules.',
+      trailingComma: 'Il y a une virgule en trop avant « {found} ». Le dernier élément n’en prend pas.',
+      extraComma: 'Il y a une virgule en trop, ou il manque une valeur avant elle.',
+      missingComma: 'Il manque une virgule avant « {found} ».',
+      missingColon: 'Il manque les deux-points après la clé « {found} ».',
+      missingValue: 'La clé « {found} » n’a pas de valeur.',
+      key: 'Le nom d’une clé, entre guillemets doubles, était attendu ici, mais il y a « {found} ».',
+      singleQuotes: 'JSON n’accepte que les guillemets doubles ("), pas les simples (\').',
+      curlyQuotes: 'C’est un guillemet typographique ({found}), comme ceux des traitements de texte. JSON a besoin du guillemet droit (").',
+      unquotedKey: 'La clé « {found} » a besoin de guillemets doubles : "{found}".',
+      unquotedText: 'Le texte « {found} » a besoin de guillemets doubles.',
+      comment: 'JSON n’accepte pas les commentaires. Supprimez-le.',
+      python: '« {found} » est écrit comme en Python. En JSON, c’est {fix}.',
+      notJson: '« {found} » n’existe pas en JSON. Utilisez null ou un texte entre guillemets.',
+      openText: 'Le texte qui commence ici n’a pas de guillemet fermant.',
+      lineBreak: 'Un texte ne peut pas contenir de saut de ligne. Écrivez \\n à la place.',
+      control: 'Un texte ne peut pas contenir ce caractère invisible ({found}). Pour une tabulation, écrivez \\t.',
+      escape: '« {found} » n’est pas valide dans un texte. Pour écrire une barre oblique inverse, mettez-en deux : \\\\.',
+      number: '« {found} » n’est pas un nombre valide. Il ne peut pas commencer par des zéros, un + ou un point. Si c’est une date ou un code, mettez-le entre guillemets.',
+      mismatch: 'Ce « {found} » ne correspond pas à celui ouvert à la ligne {line}.',
+      unclosed: 'Le « {found} » ouvert à la ligne {line} n’est jamais fermé.',
+      tooDeep: 'Il y a plus de {found} niveaux imbriqués.',
+    },
+  },
+  tidy: {
+    view: 'Vue', tree: 'Arbre', formatted: 'Formaté', minified: 'Compact', csv: 'CSV',
+    indent: 'Retrait', spaces: '{n} espaces', tab: 'Tabulation', sort: 'Trier les clés',
+    list: 'Liste', whole: 'tout le document', separator: 'Séparateur', comma: 'Virgule', semicolon: 'Point-virgule',
+    expand: 'Tout déplier', collapse: 'Replier', items: '{n} éléments', item: '1 élément', more: 'Afficher {n} de plus',
+    partLines: 'Seul le début est affiché. La copie et le téléchargement contiennent tout.', partRows: '{n} lignes et {m} colonnes. Les {shown} premières lignes sont affichées.', rows: '{n} lignes et {m} colonnes.',
+    noList: 'Il n’y a ici aucune liste à transformer en tableau.', tooWide: 'Cette liste a trop de colonnes différentes pour un tableau.',
+    repeated: 'Clés répétées : {names}. La plupart des programmes ne gardent que la dernière.',
+    rounded: 'Certains nombres sont si longs que beaucoup de programmes les arrondissent, comme {number}. Braces les garde entiers.',
+    waiting: 'Le résultat apparaîtra ici', copy: 'Copier', copied: 'Copié', copyFailed: 'Le navigateur a bloqué l’accès au presse-papiers.', download: 'Télécharger', example: 'Essayer un exemple',
+  },
+  compare: {
+    waiting: 'Remplissez les deux côtés pour voir ce qui change.', errorFirst: 'L’original contient une erreur', errorSecond: 'Le document modifié contient une erreur',
+    same: 'Ils disent la même chose.', sameHint: 'Les espaces, l’ordre des clés ou l’écriture d’un nombre peuvent changer.', one: '1 différence', many: '{n} différences',
+    added: 'Ajouté', removed: 'Supprimé', changed: 'Modifié', root: 'tout le document', before: 'Avant', after: 'Après', more: 'Afficher {n} de plus', swap: 'Échanger', example: 'Essayer un exemple', clear: 'Effacer',
+  },
+  faqTitle: 'Questions',
+  faq: {
+    tidy: [
+      ['Mon JSON est-il envoyé quelque part ?', 'Non. Il est traité dans votre navigateur et n’est ni envoyé ni enregistré. Seules vos préférences sont conservées, comme le retrait.'],
+      ['Mes données sont-elles modifiées ?', 'Non. Les nombres et les textes restent exactement comme ils étaient écrits, même les nombres si longs que d’autres outils les arrondissent.'],
+      ['Peut-il corriger les erreurs à ma place ?', 'Non. Il montre où se trouve la première et comment la résoudre, mais c’est vous qui faites le changement : rien n’est modifié à votre insu.'],
+      ['Comment le JSON est-il converti en CSV ?', 'Chaque élément de la liste devient une ligne, et chaque valeur qu’il contient une colonne, comme adresse.ville. Les listes à l’intérieur d’un élément restent dans une cellule, en JSON.'],
+      ['Pourquoi certaines cellules du CSV commencent-elles par une apostrophe ?', 'Les tableurs exécutent comme des formules les textes qui commencent par =, +, - ou @, ce qui peut être dangereux. L’apostrophe l’évite.'],
+    ],
+    compare: [
+      ['Qu’est-ce qui compte comme une différence ?', 'Les valeurs qui changent, et les clés ou éléments qui apparaissent ou disparaissent. Les espaces, l’ordre des clés et les différentes façons d’écrire un même nombre ou caractère ne comptent pas.'],
+      ['L’ordre des listes compte-t-il ?', 'Oui, car il a un sens en JSON. Si un élément est ajouté au milieu, Braces reconnaît ceux qui suivent.'],
+      ['Mon JSON est-il envoyé quelque part ?', 'Non. Les deux documents sont comparés dans votre navigateur, et ne sont ni envoyés ni enregistrés.'],
+    ],
+  },
+};
+export default fr;
