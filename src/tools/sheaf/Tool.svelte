@@ -309,6 +309,8 @@
     /* What acts on the selected pages stays at hand while the rest scrolls away. */
     .bar { display: contents; }
     .act { position: sticky; top: 0; z-index: 20; justify-content: space-between; gap: 0; padding: 6px 8px; border-bottom: 1px solid var(--line); border-radius: 6px 10px 0 0; background: var(--bg); }
+    /* Five of them and “Select all” fit in one row, also where the buttons grow for the finger. */
+    .act .group { flex: 0 1 220px; min-width: 0; } .act .icon { flex: 1 1 0; width: auto; min-width: 0; padding: 0; }
     .bar .end { justify-content: space-between; gap: 0; padding: 6px 8px; border-bottom: 1px solid var(--line); } .bar .btn:not(.icon) { padding-inline: 8px; }
     .foot p { width: 100%; padding: 0; text-align: center; } .size { margin: 0; } .size + .primary { margin-left: 0 !important; }
     .ask input { flex: 1; font-size: 16px; }

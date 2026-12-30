@@ -238,6 +238,7 @@
   .range input { flex: 0 1 320px; accent-color: var(--ink); } output { min-width: 3.500em; font-variant-numeric: tabular-nums; }
 
   @media (max-width: 700px) {
+    .bar > .seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
     .names { grid-template-columns: 1fr; }
     .names > div + div { border-left: 0; border-top: 1px solid var(--line); }
     .pair { gap: 8px; }
