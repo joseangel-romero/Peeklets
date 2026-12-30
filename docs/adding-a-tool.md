@@ -36,6 +36,7 @@ A tool that is not planned yet also needs an entry in `src/site/tools.ts`, a mas
 Available for reuse:
 
 - `lib/files.ts`: reads text, PDF and Word files, and downloads files.
+- `lib/pdf.ts`: opens PDF files with PDF.js, which is downloaded on first use, and rotates pages when saving. The rotation depends on one line that `integrations/pdf-worker.mjs` changes in PDF.js; the build stops if an update moves it.
 - `lib/csv.ts`: writes CSV files.
 - `lib/sequence.ts`: finds what two lists have in common, to compare them.
 - `lib/latest-job.ts`: runs jobs in a Web Worker, with cancellation and a time limit.

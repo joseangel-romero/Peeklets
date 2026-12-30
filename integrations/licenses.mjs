@@ -21,6 +21,12 @@ export default () => ({
       };
       for (const name of Object.keys((await json('package.json')).dependencies)) await visit(name);
       const notices = [...found].sort(([a], [b]) => a.localeCompare(b)).map(([, text]) => text);
+      // PDF.js keeps those of its fonts and decoders next to them.
+      for (const folder of ['wasm', 'standard_fonts', 'iccs']) {
+        for (const file of (await readdir(`node_modules/pdfjs-dist/${folder}`)).filter((f) => /^LICENSE/.test(f) && !/quickjs/i.test(f)).sort()) {
+          notices.push(`${file.replace(/^LICENSE_?/, '').replaceAll('_', ' ') || 'CGATS001 colour profile'}, inside pdfjs-dist\n\n${(await readFile(`node_modules/pdfjs-dist/${folder}/${file}`, 'utf8')).trim()}`);
+        }
+      }
       // Some packages contain other libraries but not their notices.
       notices.push((await readFile(new URL('./embedded.txt', import.meta.url), 'utf8')).trim());
       await writeFile(`${fileURLToPath(dir)}licenses.txt`, `Peeklets uses the following third-party software and fonts.\n\n${notices.join(`\n\n${'-'.repeat(80)}\n\n`)}\n`);

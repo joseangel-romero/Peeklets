@@ -30,8 +30,8 @@ Peeklets is a website of small tools for everyday files. Each tool does a single
 | Hoot | Finds a meeting time across countries | Available |
 | Braces | Tidies, checks and converts JSON | Available |
 | Comb | Repairs CSV files | Available |
+| Sheaf | Joins, splits, sorts and rotates PDF pages | Available |
 | [Blot](docs/tools/blot.md) | Hides personal data in texts, screenshots and PDFs | Planned |
-| [Sheaf](docs/tools/sheaf.md) | Joins, splits, sorts and rotates PDF pages | Planned |
 | [Squawk](docs/tools/squawk.md) | Turns audio into text | Planned |
 
 The home page suggests the right tool for what the user has at hand, or for a file dropped on the page. Only the name and type of the file are checked.
@@ -138,6 +138,22 @@ A stray quote does not swallow the rows that follow, as it does in many readers:
 | Table on screen | 400,000 rows and 100 columns; the saved file has them all |
 
 Excel files are not supported, and single cells cannot be edited.
+
+### Sheaf
+
+- Pages from one or more PDF files, moved by dragging them, with the keyboard or with buttons.
+- Rotation and removal of pages, with undo and redo.
+- Download of everything in one PDF, of the selected pages, or of a ZIP file with a PDF every few pages.
+- Pages are copied as they are, with their bookmarks, links and forms. Nothing is compressed again.
+- Protected files open with their password. The new PDF keeps it when all the pages come from that file, and has none when it joins several.
+
+Every new PDF is opened again before it is downloaded, to check that no page is missing. Sheaf warns when a file is digitally signed, because any change makes the signature invalid, and when its author limited the changes.
+
+| Item | Limit |
+| --- | --- |
+| Size of the files | 300 MB in total |
+
+The PDF reader is downloaded the first time it is used, and works offline from then on. Forms made only for Adobe Reader (XFA) are not supported, and the content of a page cannot be edited.
 
 ## Privacy and security
 

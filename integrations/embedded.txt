@@ -1,3 +1,9 @@
+PDF.js, changed by Peeklets
+
+The worker of pdfjs-dist is distributed with one line changed, so that pages can be rotated when a document is saved. The change is in integrations/pdf-worker.mjs, in the source code of Peeklets.
+
+--------------------------------------------------------------------------------
+
 MozJPEG and libjpeg-turbo, inside @jsquash/jpeg
 
 This software is based in part on the work of the Independent JPEG Group.

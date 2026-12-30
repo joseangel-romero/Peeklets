@@ -55,6 +55,7 @@ export const tools = {
       fr: 'Réunit, sépare, trie et fait pivoter les pages de PDF.',
     },
     accepts: ['pdf'],
+    ready: true,
   },
   comb: {
     name: 'Comb',

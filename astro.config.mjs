@@ -6,6 +6,7 @@ import { defineConfig } from 'astro/config';
 import licenses from './integrations/licenses.mjs';
 import offline from './integrations/offline.mjs';
 import pdfMaps from './integrations/pdf-maps.mjs';
+import pdfWorker from './integrations/pdf-worker.mjs';
 import { DEFAULT_LANG, LANGS } from './src/site/i18n.ts';
 import { toolList } from './src/site/tools.ts';
 
@@ -29,7 +30,11 @@ export default defineConfig({
     offline(),
   ],
   // Workers load their large libraries on demand, which needs modules.
-  vite: { worker: { format: 'es' }, optimizeDeps: { exclude: ['@jsquash/avif', '@jsquash/jpeg', '@jsquash/webp'] } },
+  vite: {
+    plugins: [pdfWorker()],
+    worker: { format: 'es', plugins: () => [pdfWorker()] },
+    optimizeDeps: { exclude: ['@jsquash/avif', '@jsquash/jpeg', '@jsquash/webp', 'pdfjs-dist/build/pdf.worker.mjs'] },
+  },
   security: {
     // Enforces the privacy promise: a page may only talk to its own origin.
     csp: {

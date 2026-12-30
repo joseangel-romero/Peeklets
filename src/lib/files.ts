@@ -73,13 +73,8 @@ export function joinParagraphs(lines: PdfLine[]): string[] {
 }
 
 async function readPdf(data: ArrayBuffer): Promise<string> {
-  const [pdfjs, { default: workerSrc }] = await Promise.all([
-    import('pdfjs-dist'),
-    import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
-  ]);
-  pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
-  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-  const task = pdfjs.getDocument({ data, cMapUrl: `${base}pdfjs/cmaps/`, cMapPacked: true });
+  const { openPdf } = await import('./pdf');
+  const task = await openPdf(new Uint8Array(data));
   const doc = await task.promise;
   const out: string[] = [];
   try {
