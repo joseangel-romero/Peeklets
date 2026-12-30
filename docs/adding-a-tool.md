@@ -39,7 +39,7 @@ Available for reuse:
 - `lib/csv.ts`: writes CSV files.
 - `lib/sequence.ts`: finds what two lists have in common, to compare them.
 - `lib/latest-job.ts`: runs jobs in a Web Worker, with cancellation and a time limit.
-- `site/ToolPage.astro`: the finished page of a tool, with its heading, mascot, squared paper and questions. It brings `ui/sheet.css`, with the sheet, bar, empty state and footer. With `reacts`, the mascot stays in sight next to a result. With `nav`, it links the pages of a tool that has several.
+- `site/ToolPage.astro`: the finished page of a tool, with its heading, mascot, squared paper and questions. It brings `ui/sheet.css`, with the sheet, bar, empty state and footer. With `fills`, for tools with texts or tables, the tool takes the height of the window, its bottom edge can be dragged and a button expands it. The height is in `--tall` on screens wider than 700 px. A result that is as tall as its content, and scrolls with the page, is marked with `data-flows`. With `nav`, it links the pages of a tool that has several.
 - `ui/sheet.css` also has the area for dropping a file (`.drop`), the outline while dragging (`.over`) and a short message (`.toast`).
 - `lib/pixels.ts`: detects browsers that return false pixels to prevent tracking.
 - `ui/CompareSlider.svelte`: two images with a divider to drag.

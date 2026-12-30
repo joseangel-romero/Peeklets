@@ -20,7 +20,7 @@ const t = dictionaries[lang];
 ---
 <ToolPage {lang} tool="diffalyze" page={`diffalyze/${PAGE_PATHS[page]}`} meta={t.pages[page]}
   nav={{ label: t.nav.menu, links: (['text', 'images', 'documents'] as const).map((p) => ({ text: t.nav[p], page: `diffalyze/${PAGE_PATHS[p]}` })) }}
-  faqTitle={t.faqTitle} faq={t.faq[page]}>
+  faqTitle={t.faqTitle} faq={t.faq[page]} fills>
   {page === 'images' ? <ImageCompare client:load t={t.image} {lang} /> : <TextCompare client:load t={t.app} {lang} documents={page === 'documents'} />}
 
   {page === 'text' && (

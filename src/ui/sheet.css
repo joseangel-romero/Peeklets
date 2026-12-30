@@ -27,6 +27,13 @@ body { font-size: 16px; }
 .tool .drop .tile { background: color-mix(in srgb, var(--tool) 16%, var(--bg)); }
 .tool.over { outline: 3px dashed var(--focus); outline-offset: 4px; }
 
+/* On a page with `fills`, the tool is as tall as the window: --tall. */
+@media screen and (min-width: 701px) {
+  [data-fills] .tool { display: flex; flex-direction: column; min-height: var(--tall); }
+  [data-fills] .tool > .sheet { flex: 1 0 auto; }
+  [data-fills] .drop { flex: 1 0 auto; height: auto; min-height: 270px; }
+}
+
 /* A short message that goes away on its own. */
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 11px 16px; border-radius: 9px; background: var(--ink); color: var(--bg); transform: translateX(-50%); opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
 .toast.on { opacity: 1; visibility: visible; }

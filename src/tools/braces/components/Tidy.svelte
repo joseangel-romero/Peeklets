@@ -93,7 +93,7 @@
   function example() {
     text = EXAMPLE;
     check(text);
-    // The heading shrinks, and would leave the result out of sight.
+    // The page may be scrolled down, with the start of the result out of sight.
     tick().then(() => { if (root.getBoundingClientRect().top < 0) root.scrollIntoView(); });
   }
   const canSave = $derived(current && (view !== 'csv' || !!table));
@@ -178,7 +178,7 @@
 <div class={['toast', notice && 'on']} role="status">{notice}</div>
 
 <style>
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); --box: clamp(347px, calc(58vh - 53px), 847px); }
+  .cols { display: grid; flex: 1 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); --box: 200px; }
   /* As tall as the text box, whatever it holds. */
   .output { contain: size; display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--line); }
   .head { display: flex; align-items: center; min-height: 53px; padding: 6px 10px; border-bottom: 1px solid var(--line); }

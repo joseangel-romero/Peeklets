@@ -14,16 +14,16 @@
   }
 </script>
 
-<svelte:window onpointerdown={(e) => { if (open && !root.contains(e.target as Node)) open = false; }} />
+<!-- On the window, because Safari does not focus a button that is clicked. -->
+<svelte:window {onkeydown} onpointerdown={(e) => { if (open && !root.contains(e.target as Node)) open = false; }} />
 
-<!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="menu" bind:this={root} {onkeydown}
+<div class="menu" bind:this={root}
   onfocusout={(e) => { if (e.relatedTarget && !root.contains(e.relatedTarget as Node)) open = false; }}>
   <button class="btn" bind:this={trigger} aria-expanded={open} aria-label={label} onclick={() => (open = !open)}>
     <Icon name={icon} /><span class="wide">{label}</span><Icon name="chevron" size={14} />
   </button>
   {#if open}
-    <!-- svelte-ignore a11y_click_events_have_key_events -->
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div class="panel" onclick={(e) => { if (closeOnClick && (e.target as Element).closest('button')) { open = false; trigger.focus(); } }}>
       {@render children()}
     </div>

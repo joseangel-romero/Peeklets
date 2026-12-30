@@ -179,7 +179,7 @@
       source = next; sheet = opened; name = title;
       past = []; future = []; choices = {}; by = null; seeing = null; tab = 'fixes';
       celebrate();
-      // The heading shrinks, and would leave the result out of sight.
+      // The page may be scrolled down, with the start of the result out of sight.
       tick().then(() => { if (root.getBoundingClientRect().top < 0) root.scrollIntoView(); });
     } catch (e) {
       if (!(e instanceof FileError)) throw e;
@@ -309,7 +309,8 @@
   .name strong { max-width: min(46ch, 60vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
   .name span { color: var(--muted); font-size: 15px; }
   .alert { border-bottom: 1px solid var(--line); }
-  .cols { display: grid; grid-template-columns: 372px minmax(0, 1fr); height: clamp(420px, 68vh, 900px); }
+  .tool[data-mode='result'] { height: var(--tall); }
+  .cols { display: grid; flex: 1 1 0; grid-template-columns: 372px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: 0; }
   .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
   .tabs { padding: 8px 10px; border-bottom: 1px solid var(--line); }
   .panel { flex: 1; min-height: 0; overflow-y: auto; }
@@ -318,7 +319,8 @@
   .looking { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
 
   @media (max-width: 900px) {
-    .cols { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .tool[data-mode='result'] { height: auto; }
+    .cols { flex: 1 0 auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
     .side { border-right: 0; border-bottom: 1px solid var(--line); }
     .panel { flex: none; max-height: none; }
     .data { max-height: 64vh; min-height: 200px; }

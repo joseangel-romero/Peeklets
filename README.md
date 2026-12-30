@@ -36,6 +36,8 @@ Peeklets is a website of small tools for everyday files. Each tool does a single
 
 The home page suggests the right tool for what the user has at hand, or for a file dropped on the page. Only the name and type of the file are checked.
 
+Tools with texts, tables or pictures take the height of the window. Their bottom edge can be dragged, and a button expands them until nothing else is shown.
+
 The site is available in English, Spanish and French, in light and dark themes, and works offline for the sections already visited.
 
 ### Diffalyze

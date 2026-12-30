@@ -17,7 +17,7 @@ const t = dictionaries[lang];
 ---
 <ToolPage {lang} tool="quirk" page={`quirk/${PAGE_PATHS[page]}`} meta={t.pages[page]}
   nav={{ label: t.nav.menu, links: (['create', 'read'] as const).map((p) => ({ text: t.nav[p], page: `quirk/${PAGE_PATHS[p]}` })) }}
-  faqTitle={t.faqTitle} faq={t.faq[page]} reacts wasm>
+  faqTitle={t.faqTitle} faq={t.faq[page]} wasm>
   {page === 'read'
     ? <Read client:load t={t.read} problems={t.problems} retry={t.retry} />
     : <Create client:load t={t.create} problems={t.problems} retry={t.retry} />}

@@ -31,5 +31,8 @@ export const common = {
   source: { en: 'Source code', es: 'Código fuente', fr: 'Code source' },
   report: { en: 'Report a problem', es: 'Informar de un problema', fr: 'Signaler un problème' },
   licences: { en: 'Licences', es: 'Licencias', fr: 'Licences' },
+  expand: { en: 'Expand', es: 'Ampliar', fr: 'Agrandir' },
+  reduce: { en: 'Reduce', es: 'Reducir', fr: 'Réduire' },
+  height: { en: 'Height of the tool. Double-click to restore it.', es: 'Alto de la herramienta. Doble clic para restaurarlo.', fr: 'Hauteur de l’outil. Double-cliquez pour la rétablir.' },
   promise: { en: 'No account, no uploads.', es: 'Sin cuenta y sin subir archivos.', fr: 'Sans compte ni envoi de fichiers.' },
 } satisfies Record<string, Text>;

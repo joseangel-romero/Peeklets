@@ -295,7 +295,7 @@
 {/snippet}
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="tool" data-mode={mode === 'edit' ? 'edit' : 'result'} bind:this={root} data-ready={ready}
+<div class="tool" data-mode={mode === 'edit' ? 'edit' : 'result'} data-flows={mode === 'edit' ? undefined : ''} bind:this={root} data-ready={ready}
   ondragover={(e) => { if (e.dataTransfer?.types.includes('Files')) { e.preventDefault(); const r = root.getBoundingClientRect(); dragging = e.clientX < r.left + r.width / 2 ? 'a' : 'b'; } }}
   ondragleave={(e) => { if (!root.contains(e.relatedTarget as Node)) dragging = null; }}
   ondrop={(e) => { if (e.dataTransfer?.files.length) { e.preventDefault(); load(e.dataTransfer.files, dragging ?? 'a'); } dragging = null; }}>
@@ -455,7 +455,7 @@
   .nav { display: flex; align-items: center; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
 
   /* Dragging its corner sets the height; growing fills the row when the other side is taller. */
-  .card { --box: clamp(214px, calc(42vh - 56px), 464px); height: auto; }
+  .card { --box: 200px; }
   textarea, .large { flex: 1 0 auto; height: var(--box); min-height: 120px; resize: vertical; width: 100%; margin: 0; padding: 6px 20px 20px; overflow: auto; }
   textarea { border: 0; outline: 0; background: transparent; color: var(--ink); caret-color: var(--brand); font: 14px/1.7 var(--mono); font-variant-ligatures: none; tab-size: 4; }
   .large p { margin: 0 0 12px; color: var(--muted); } .large pre { margin: 0; font: 14px/1.7 var(--mono); }

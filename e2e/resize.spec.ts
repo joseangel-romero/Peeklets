@@ -3,7 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 /** Drags the corner of a text box. The window is tall because simulated mice misbehave in Firefox when they leave it. */
 async function drag(page: Page, n: number, by: number, canDrag: boolean) {
   const area = page.locator('textarea').nth(n);
-  await area.scrollIntoViewIfNeeded();
+  // Away from the bottom of the window, where there is no room to drag.
+  await area.evaluate((el) => scrollBy({ top: el.getBoundingClientRect().bottom - innerHeight + 200, behavior: 'instant' }));
   await expect(area).toHaveCSS('resize', 'vertical');
   const box = (await area.boundingBox())!;
   if (!canDrag) {

@@ -84,7 +84,11 @@
 </div>
 
 <style>
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); --box: clamp(247px, calc(42vh - 53px), 507px); border-bottom: 1px solid var(--line); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); --box: 160px; border-bottom: 1px solid var(--line); }
+  /* The texts have all the room until there are differences to show. */
+  .tool .cols { flex: 1 0 auto; }
+  .tool[data-mode='result'] .cols { flex: none; }
+  .tool[data-mode='result'] .result { flex: 1 0 auto; }
   .cols > :global(* + *) { border-left: 1px solid var(--line); }
   .result { min-height: 120px; }
   .wait { padding: 46px 20px; color: var(--muted); text-align: center; }
@@ -98,6 +102,7 @@
   del, .type.removed { background: light-dark(#ffe3df, #45201f); } ins, .type.added { background: light-dark(#d8f5df, #143820); }
   .more { margin: 14px 20px; }
   .end { margin-left: auto; }
+  @media (min-width: 701px) { .tool[data-mode='result'] .cols { --box: max(160px, calc(var(--tall) * 0.45 - 53px)); } }
   @media (max-width: 700px) {
     .cols { grid-template-columns: minmax(0, 1fr); --box: 167px; }
     .cols > :global(* + *) { border-left: 0; border-top: 1px solid var(--line); }

@@ -18,7 +18,7 @@ const t = dictionaries[lang];
 ---
 <ToolPage {lang} tool="braces" page={`braces/${PAGE_PATHS[page]}`} meta={t.pages[page]}
   nav={{ label: t.nav.menu, links: (['tidy', 'compare'] as const).map((p) => ({ text: t.nav[p], page: `braces/${PAGE_PATHS[p]}` })) }}
-  faqTitle={t.faqTitle} faq={t.faq[page]} reacts>
+  faqTitle={t.faqTitle} faq={t.faq[page]} fills>
   {page === 'compare'
     ? <Compare client:load t={t.compare} source={t.source} error={t.error} {lang} />
     : <Tidy client:load t={t.tidy} source={t.source} error={t.error} {lang} />}

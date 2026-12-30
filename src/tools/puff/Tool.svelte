@@ -306,7 +306,7 @@
         </header>
         <div class={['view', full && 'full']} bind:this={view}>
           <div class={['canvas', current.status !== 'done' && 'stale']} style:aspect-ratio="{current.w} / {current.h}"
-            style:width={full ? `${current.w}px` : `min(100%, ${(52 * current.w) / current.h}vh, ${current.w * 2}px)`}>
+            style:width={full ? `${current.w}px` : `min(100%, calc(var(--picture) * ${current.w / current.h}), ${current.w * 2}px)`}>
             {#if current.out}
               <CompareSlider label={t.position} bind:position a={{ name: t.before, url: current.url, w: current.w, h: current.h }}
                 b={{ name: t.after, url: current.out.url, w: current.w, h: current.h }} />
@@ -353,7 +353,9 @@
   .note.last { border-top: 1px solid var(--line); border-bottom: 0; }
 
   .sheet { display: grid; grid-template-columns: minmax(320px, 2fr) 5fr; }
-  ul { max-height: calc(52vh + 106px); margin: 0; padding: 0; border-right: 1px solid var(--line); overflow-y: auto; list-style: none; }
+  .tool { --picture: 52vh; }
+  @media (min-width: 701px) { .tool { --picture: max(240px, calc(var(--tall) - 240px)); } }
+  ul { max-height: calc(var(--picture) + 106px); margin: 0; padding: 0; border-right: 1px solid var(--line); overflow-y: auto; list-style: none; }
   li { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); }
   li:hover { background: var(--paper); }
   li.on { background: var(--soft); box-shadow: inset 3px 0 var(--tool); }
@@ -378,7 +380,7 @@
   header strong, header span { display: block; }
   header span { color: var(--muted); font-variant-numeric: tabular-nums; }
   .after { text-align: right; }
-  .view.full { max-height: calc(52vh + 48px); }
+  .view.full { max-height: calc(var(--picture) + 48px); }
   .foot p { padding-left: 12px; font-variant-numeric: tabular-nums; }
   .foot b { margin-left: 6px; font-size: 16px; }
 

@@ -164,7 +164,7 @@
       {#if mode === 'side'}
         <div class="pair"><div><img src={both.a.url} alt={both.a.name} /></div><div><img src={both.b.url} alt={both.b.name} /></div></div>
       {:else}
-        <div class="canvas" style:aspect-ratio="{width} / {height}" style:width={full ? `${width}px` : `min(100%, ${(70 * width) / height}vh, ${width * 2}px)`}>
+        <div class="canvas" style:aspect-ratio="{width} / {height}" style:width={full ? `${width}px` : `min(100%, calc(var(--picture) * ${width / height}), ${width * 2}px)`}>
           {#if mode === 'difference'}
             {#if result}<img src={result.url} alt={t.difference} style:width="100%" />{/if}
           {:else if mode === 'slider'}
@@ -220,9 +220,16 @@
   .names > div + div { border-left: 1px solid var(--line); }
   .size { color: var(--muted); font-size: 14px; white-space: nowrap; flex: 1; }
 
+  /* Its size does not depend on the picture, which adapts to it. */
+  .card { contain: size; }
   .card img { flex: 1; min-height: 0; max-width: calc(100% - 40px); object-fit: contain; margin: 8px 20px 20px; }
 
-  .view.full { max-height: 82vh; }
+  .tool { --picture: 70vh; }
+  @media (min-width: 701px) { .tool { --picture: max(240px, calc(var(--tall) - 222px)); } }
+  .sheet { display: flex; flex-direction: column; }
+  .view { flex: 1 0 auto; }
+  .view:not(.full) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .view.full { max-height: calc(var(--picture) + 48px); }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .pair div { min-width: 0; overflow: auto; }
   .pair img { max-width: 100%; display: block; margin-inline: auto; }

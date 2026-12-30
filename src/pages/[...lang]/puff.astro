@@ -9,6 +9,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = dictionaries[lang];
 ---
-<ToolPage {lang} tool="puff" page="puff/" meta={t.page} faqTitle={t.faqTitle} faq={t.faq} reacts wasm>
+<ToolPage {lang} tool="puff" page="puff/" meta={t.page} faqTitle={t.faqTitle} faq={t.faq} fills wasm>
   <Tool client:load t={t.app} {lang} />
 </ToolPage>
