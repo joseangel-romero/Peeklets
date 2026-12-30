@@ -178,7 +178,7 @@ Blot does not find everything, and the result has to be read before sharing it. 
 - Correction while listening, with lines that can be split and joined, and undo and redo.
 - Export to text, with or without times, and to SRT and WebVTT subtitles.
 
-It uses the [Whisper](https://github.com/openai/whisper) `base` model, which runs in the browser. The first time, about 93 MB are downloaded from the site itself and stored; they can be deleted from the tool. On a recent laptop, 36 minutes of speech took less than 3.
+It uses the [Whisper](https://github.com/openai/whisper) `base` model, which runs in the browser. The first time, about 93 MB are downloaded from the site itself and stored; they can be deleted from the tool. On a recent laptop, 36 minutes of speech took less than 3 in Chrome. Safari uses a single processor core, because its engine sometimes crashes with several, and takes longer.
 
 | Item | Limit |
 | --- | --- |

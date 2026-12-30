@@ -8,6 +8,7 @@
   import Lines from './components/Lines.svelte';
   import { counter, fill, type Dict } from './i18n';
   import { AudioError, Player, readAudio } from './lib/audio';
+  import { severalCores } from './lib/cores';
   import { languageName, languageNames, LANGUAGES } from './lib/languages';
   import { clock, toSrt, toText, toTimedText, toVtt, type Line } from './lib/lines';
   import { RATE } from './lib/mel';
@@ -200,7 +201,7 @@
    * again while it is still empty lets the model use several cores.
    */
   async function isolate() {
-    if (crossOriginIsolated || !('serviceWorker' in navigator) || !document.querySelector('meta[name=peeklets-offline]')) return;
+    if (crossOriginIsolated || !severalCores(navigator.userAgent) || !('serviceWorker' in navigator) || !document.querySelector('meta[name=peeklets-offline]')) return;
     try {
       if (sessionStorage.getItem('peeklets:squawk:isolated')) return;
       await navigator.serviceWorker.ready;

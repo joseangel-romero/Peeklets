@@ -15,10 +15,10 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const lines = (page: Page) => page.getByRole('list', { name: 'Transcription' }).getByRole('textbox');
 const texts = (page: Page) => lines(page).evaluateAll((list) => list.map((el) => (el as HTMLTextAreaElement).value));
 
-/** The first visit loads twice, to be able to use several cores. */
+/** The first visit loads twice, to be able to use several cores, except in WebKit. */
 async function open(page: Page, path = 'squawk/') {
   await page.goto(`./${path}`);
-  await expect.poll(() => page.evaluate(() => crossOriginIsolated).catch(() => false), { timeout: 15_000 }).toBe(true);
+  if (page.context().browser()?.browserType().name() !== 'webkit') await expect.poll(() => page.evaluate(() => crossOriginIsolated).catch(() => false), { timeout: 15_000 }).toBe(true);
   await expect(page.locator('.tool')).toHaveAttribute('data-ready', 'true');
 }
 /** A recording of silence with a tone in the middle. */
@@ -118,7 +118,7 @@ test('finds nothing in silence, and can be stopped', async ({ page }) => {
 });
 
 test('plays the recording', async ({ page, browserName }) => {
-  test.skip(browserName === 'webkit' && process.platform === 'linux', 'It has no sound output there');
+  test.skip(browserName !== 'chromium' && !!process.env.CI, 'The server has no sound output, and only Chromium plays without it');
   await open(page);
   await load(page, 'tone.wav', wav(20, 0.1));
   await button(page, 'Play').click();

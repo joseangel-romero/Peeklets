@@ -1,5 +1,6 @@
 import engineUrl from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
+import { severalCores } from './cores';
 import { DownloadError, forgetOld, MODEL_BYTES, part } from './store';
 import { Vocabulary } from './tokens';
 import { transcribe, type Model, type Progress } from './whisper';
@@ -17,7 +18,7 @@ async function load(base: string): Promise<Model> {
   const ort = await import('onnxruntime-web/wasm').catch((error) => { throw new DownloadError(String(error)); });
   ort.env.wasm.wasmPaths = { mjs: new URL(engineUrl, location.href).href, wasm: new URL(wasmUrl, location.href).href };
   // Several cores need a page isolated from other sites, which the service worker provides.
-  ort.env.wasm.numThreads = crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+  ort.env.wasm.numThreads = crossOriginIsolated && severalCores(navigator.userAgent) ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
   ort.env.wasm.wasmBinary = await fetch(wasmUrl).then((r) => { if (!r.ok) throw new Error(); return r.arrayBuffer(); }).catch((error) => { throw new DownloadError(String(error)); });
   const json = async (name: 'vocabulary' | 'settings') => JSON.parse(new TextDecoder().decode(await part(base, name, onbytes)));
   const vocabulary = new Vocabulary(await json('vocabulary'));
