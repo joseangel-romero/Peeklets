@@ -1,0 +1,14 @@
+---
+import { langPaths, type Lang } from '@/site/i18n';
+import ToolPage from '@/site/ToolPage.astro';
+import { dictionaries } from '@/tools/blot/i18n';
+import Tool from '@/tools/blot/Tool.svelte';
+
+export const getStaticPaths = langPaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dictionaries[lang];
+---
+<ToolPage {lang} tool="blot" page="blot/" meta={t.page} faqTitle={t.faqTitle} faq={t.faq} fills>
+  <Tool client:load {t} {lang} />
+</ToolPage>

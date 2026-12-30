@@ -1,0 +1,14 @@
+---
+import { langPaths, type Lang } from '@/site/i18n';
+import ToolPage from '@/site/ToolPage.astro';
+import { dictionaries } from '@/tools/squawk/i18n';
+import Tool from '@/tools/squawk/Tool.svelte';
+
+export const getStaticPaths = langPaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dictionaries[lang];
+---
+<ToolPage {lang} tool="squawk" page="squawk/" meta={t.page} faqTitle={t.faqTitle} faq={t.faq} fills wasm>
+  <Tool client:load {t} {lang} />
+</ToolPage>

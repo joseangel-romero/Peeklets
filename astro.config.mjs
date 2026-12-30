@@ -7,6 +7,7 @@ import licenses from './integrations/licenses.mjs';
 import offline from './integrations/offline.mjs';
 import pdfMaps from './integrations/pdf-maps.mjs';
 import pdfWorker from './integrations/pdf-worker.mjs';
+import speechModel from './integrations/speech-model.mjs';
 import { DEFAULT_LANG, LANGS } from './src/site/i18n.ts';
 import { toolList } from './src/site/tools.ts';
 
@@ -26,6 +27,7 @@ export default defineConfig({
     svelte(),
     sitemap({ i18n: { defaultLocale: DEFAULT_LANG, locales: Object.fromEntries(LANGS.map((l) => [l, l])) }, filter: (page) => !page.split('/').some((part) => part === '404' || unfinished.includes(part)) }),
     pdfMaps(),
+    speechModel(),
     licenses(),
     offline(),
   ],
@@ -33,7 +35,7 @@ export default defineConfig({
   vite: {
     plugins: [pdfWorker()],
     worker: { format: 'es', plugins: () => [pdfWorker()] },
-    optimizeDeps: { exclude: ['@jsquash/avif', '@jsquash/jpeg', '@jsquash/webp', 'pdfjs-dist/build/pdf.worker.mjs'] },
+    optimizeDeps: { exclude: ['@jsquash/avif', '@jsquash/jpeg', '@jsquash/webp', 'onnxruntime-web', 'pdfjs-dist/build/pdf.worker.mjs'] },
   },
   security: {
     // Enforces the privacy promise: a page may only talk to its own origin.

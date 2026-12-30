@@ -38,10 +38,25 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('message', (e) => { if (e.data?.keep) e.waitUntil(keep(e.data.keep)); });
 
+/**
+ * Isolates a page from other sites, which browsers ask for before sharing memory between cores. GitHub Pages cannot
+ * send these headers. Squawk is several times faster with them, and it only loads files of this site anyway.
+ */
+async function isolate(answer) {
+  const res = await answer;
+  if (!res.ok) return res;
+  const headers = new Headers(res.headers);
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 self.addEventListener('fetch', (e) => {
   const { request } = e;
   const url = new URL(request.url);
   if (request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return;
+  // Speech models are large, and Squawk keeps them itself.
+  if (url.pathname.includes('/models/')) return;
   // Hosts vary on Origin or encoding; the stored copy is the same file either way.
   const cached = () => caches.open(CACHE).then((cache) => cache.match(request, { ignoreVary: true }));
   const store = (res) => {
@@ -50,8 +65,10 @@ self.addEventListener('fetch', (e) => {
   };
   // Hashed files never change; everything else prefers the network.
   if (url.pathname.includes('/_astro/')) {
-    e.respondWith(cached().then((hit) => hit || fetch(request).then(store)));
+    const answer = cached().then((hit) => hit || fetch(request).then(store));
+    e.respondWith(request.destination === 'worker' ? isolate(answer) : answer);
   } else {
-    e.respondWith(fetch(request).then(store).catch(async () => (await cached()) || Response.error()));
+    const answer = fetch(request).then(store).catch(async () => (await cached()) || Response.error());
+    e.respondWith(request.mode === 'navigate' && url.pathname.endsWith('/squawk/') ? isolate(answer) : answer);
   }
 });

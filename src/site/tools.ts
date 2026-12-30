@@ -46,6 +46,7 @@ export const tools = {
       fr: 'Masque les données personnelles des textes, captures et PDF avant de les partager.',
     },
     accepts: ['text', 'image', 'pdf'],
+    ready: true,
   },
   sheaf: {
     name: 'Sheaf',
@@ -106,6 +107,7 @@ export const tools = {
       fr: 'Transcrit l’audio en texte sans envoyer l’enregistrement.',
     },
     accepts: ['audio'],
+    ready: true,
   },
 } as const satisfies Record<string, Tool>;
 

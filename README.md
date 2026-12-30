@@ -31,8 +31,8 @@ Peeklets is a website of small tools for everyday files. Each tool does a single
 | Braces | Tidies, checks and converts JSON | Available |
 | Comb | Repairs CSV files | Available |
 | Sheaf | Joins, splits, sorts and rotates PDF pages | Available |
-| [Blot](docs/tools/blot.md) | Hides personal data in texts, screenshots and PDFs | Planned |
-| [Squawk](docs/tools/squawk.md) | Turns audio into text | Planned |
+| Blot | Hides personal data in texts, screenshots and PDFs | Available |
+| Squawk | Turns audio into text | Available |
 
 The home page suggests the right tool for what the user has at hand, or for a file dropped on the page. Only the name and type of the file are checked.
 
@@ -155,6 +155,38 @@ Every new PDF is opened again before it is downloaded, to check that no page is 
 
 The PDF reader is downloaded the first time it is used, and works offline from then on. Forms made only for Adobe Reader (XFA) are not supported, and the content of a page cannot be edited.
 
+### Blot
+
+- Emails, phones, Spanish and French identity numbers, IBANs, cards, street addresses, IP addresses, passwords and keys. Numbers with check digits are verified.
+- Names after words such as “Dear” or “Name:”, and wherever they appear again.
+- The same data always gets the same label, such as `[Person 1]`, so the text still makes sense. Any finding can be left in sight, and any word can be added.
+- Solid boxes over pictures and PDF pages, drawn with the mouse, a finger or the keyboard. In PDFs, the data found in the text comes already covered.
+
+Every page of a new PDF is a picture with the boxes as part of it, so no text or metadata is left underneath. Its text can no longer be selected.
+
+| Item | Limit |
+| --- | --- |
+| Text | 1 million characters |
+| Texts and Word documents | 25 MB |
+| Pictures and PDFs | 100 MB, 40 megapixels and 100 pages |
+
+Blot does not find everything, and the result has to be read before sharing it. The text inside pictures and scanned pages is not recognised. The result of a Word document is plain text.
+
+### Squawk
+
+- Transcription in 28 languages, chosen or detected, with punctuation and the time of each phrase.
+- Correction while listening, with lines that can be split and joined, and undo and redo.
+- Export to text, with or without times, and to SRT and WebVTT subtitles.
+
+It uses the [Whisper](https://github.com/openai/whisper) `base` model, which runs in the browser. The first time, about 93 MB are downloaded from the site itself and stored; they can be deleted from the tool. On a recent laptop, 36 minutes of speech took less than 3.
+
+| Item | Limit |
+| --- | --- |
+| Length | 1 hour |
+| File size | 300 MB |
+
+The formats are those that the browser can play. It makes mistakes, above all with noise and names, and does not tell speakers apart. A modest phone may be slow or lack the memory.
+
 ## Privacy and security
 
 - Files are not uploaded. A Content Security Policy restricts every page to its own origin.
@@ -199,16 +231,16 @@ Peeklets is a single static site generated with [Astro](https://astro.build). Th
 | `src/lib/` | Shared logic: file readers and background jobs |
 | `src/site/` | Page layout, languages, mascots and the tool registry |
 | `src/home/` | Home page |
-| `integrations/` | Offline support, third-party notices and PDF character maps |
+| `integrations/` | Offline support, third-party notices, PDF character maps and the speech model |
 | `templates/tool/` | Template used by `npm run new` |
-| `docs/` | Development guide and a brief for each planned tool |
+| `docs/` | Development guide |
 | `tests/`, `e2e/` | Unit and browser tests; each tool keeps its own unit tests |
 
 A tool never imports from another tool, and a test enforces it. Code needed by two tools moves to `src/ui/` or `src/lib/`.
 
 ## Adding a tool
 
-`npm run new <id>` creates a planned tool from the template, and `ready: true` in `src/site/tools.ts` launches it.
+`npm run new <id>` creates a tool from the template, and `ready: true` in `src/site/tools.ts` launches it.
 
 The [development guide](docs/adding-a-tool.md) explains each step, the shared pieces and the requirements every tool must meet.
 
@@ -247,4 +279,4 @@ Tools must work without a server, an account or third-party requests. The interf
 
 Peeklets is distributed under the [GNU General Public License v3.0](LICENSE).
 
-It relies on [highlight.js](https://highlightjs.org), [PDF.js](https://mozilla.github.io/pdf.js/), [Mammoth](https://github.com/mwilliamson/mammoth.js), [pixelmatch](https://github.com/mapbox/pixelmatch), [jSquash](https://github.com/jamsinclair/jSquash), [client-zip](https://github.com/Touffy/client-zip), [uqr](https://github.com/unjs/uqr) and [zxing-wasm](https://github.com/Sec-ant/zxing-wasm), and uses the Mona Sans and JetBrains Mono typefaces. Each is subject to its own licence; the build collects the full notices in `licenses.txt`.
+It relies on [highlight.js](https://highlightjs.org), [PDF.js](https://mozilla.github.io/pdf.js/), [Mammoth](https://github.com/mwilliamson/mammoth.js), [pixelmatch](https://github.com/mapbox/pixelmatch), [jSquash](https://github.com/jamsinclair/jSquash), [client-zip](https://github.com/Touffy/client-zip), [uqr](https://github.com/unjs/uqr), [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) and [ONNX Runtime](https://github.com/microsoft/onnxruntime), and uses the Mona Sans and JetBrains Mono typefaces. Each is subject to its own licence; the build collects the full notices in `licenses.txt`.

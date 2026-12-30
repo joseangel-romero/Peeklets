@@ -15,4 +15,4 @@ for (const [from, to] of Object.entries(files)) {
   await writeFile(to, (await readFile(`templates/tool/${from}`, 'utf8')).replaceAll('__ID__', id));
   console.log(to);
 }
-console.log(`\nBrief: docs/tools/${id}.md\nTo launch it, set "ready: true" in src/site/tools.ts.`);
+console.log(`\nTo launch it, set "ready: true" in src/site/tools.ts.`);
