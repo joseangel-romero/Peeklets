@@ -454,8 +454,10 @@
   .stats .ins { color: var(--ins); background: var(--ins-bg); } .stats .del { color: var(--del); background: var(--del-bg); }
   .nav { display: flex; align-items: center; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
 
-  textarea, .large { flex: 1; min-height: 0; width: 100%; margin: 0; padding: 6px 20px 20px; overflow: auto; }
-  textarea { resize: none; border: 0; outline: 0; background: transparent; color: var(--ink); caret-color: var(--brand); font: 14px/1.7 var(--mono); font-variant-ligatures: none; tab-size: 4; }
+  /* Dragging its corner sets the height; growing fills the row when the other side is taller. */
+  .card { --box: clamp(214px, calc(42vh - 56px), 464px); height: auto; }
+  textarea, .large { flex: 1 0 auto; height: var(--box); min-height: 120px; resize: vertical; width: 100%; margin: 0; padding: 6px 20px 20px; overflow: auto; }
+  textarea { border: 0; outline: 0; background: transparent; color: var(--ink); caret-color: var(--brand); font: 14px/1.7 var(--mono); font-variant-ligatures: none; tab-size: 4; }
   .large p { margin: 0 0 12px; color: var(--muted); } .large pre { margin: 0; font: 14px/1.7 var(--mono); }
   .count { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .file { position: relative; white-space: nowrap; }
@@ -481,6 +483,10 @@
 
   @media (max-width: 700px) {
     textarea { font-size: 16px; }
+    .card { --box: 180px; }
+    /* Between both texts, whatever their height. */
+    .card.a { grid-row: 1; } .card.b { grid-row: 3; }
+    .seam { position: relative; left: 0; top: 0; z-index: 1; grid-row: 2; margin: -20px auto; transform: none; }
     .names { flex-wrap: wrap; } .stats { width: 100%; margin: 0; }
     .find { width: 100%; margin: 0; } .find input { flex: 1; font-size: 16px; }
   }
