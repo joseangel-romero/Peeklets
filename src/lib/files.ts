@@ -4,7 +4,7 @@ export class FileError extends Error {
   constructor(public problem: FileProblem) { super(problem); }
 }
 
-const MAX_BYTES = 25 * 1024 * 1024;
+export const MAX_BYTES = 25 * 1024 * 1024;
 
 /** Browsers freeze for seconds when a textarea holds this much, so tools show a preview instead. */
 export const isLarge = (text: string) => text.length > 200_000 || (text.length > 5_000 && text.split('\n', 5_001).length > 5_000);
@@ -27,16 +27,20 @@ export async function readFileAsText(file: File): Promise<LoadedText> {
   return { text, name: file.name };
 }
 
-export function decode(bytes: Uint8Array): string {
-  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder('utf-16le').decode(bytes);
-  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder('utf-16be').decode(bytes);
+/** The encoding of a text file. Without a mark at the start, anything that is not UTF-8 is taken as Western European. */
+export function encodingOf(bytes: Uint8Array): 'utf-8' | 'utf-16le' | 'utf-16be' | 'windows-1252' {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return 'utf-16le';
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return 'utf-16be';
   if (bytes.subarray(0, 8000).includes(0)) throw new FileError('binary');
   try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    return 'utf-8';
   } catch {
-    return new TextDecoder('windows-1252').decode(bytes);
+    return 'windows-1252';
   }
 }
+
+export const decode = (bytes: Uint8Array, encoding: string = encodingOf(bytes)) => new TextDecoder(encoding).decode(bytes);
 
 async function readDocx(arrayBuffer: ArrayBuffer): Promise<string> {
   const { default: mammoth } = await import('mammoth');

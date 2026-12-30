@@ -29,9 +29,9 @@ Peeklets is a website of small tools for everyday files. Each tool does a single
 | Quirk | Creates and reads QR codes | Available |
 | Hoot | Finds a meeting time across countries | Available |
 | Braces | Tidies, checks and converts JSON | Available |
+| Comb | Repairs CSV files | Available |
 | [Blot](docs/tools/blot.md) | Hides personal data in texts, screenshots and PDFs | Planned |
 | [Sheaf](docs/tools/sheaf.md) | Joins, splits, sorts and rotates PDF pages | Planned |
-| [Comb](docs/tools/comb.md) | Repairs CSV files | Planned |
 | [Squawk](docs/tools/squawk.md) | Turns audio into text | Planned |
 
 The home page suggests the right tool for what the user has at hand, or for a file dropped on the page. Only the name and type of the file are checked.
@@ -117,6 +117,25 @@ Working hours are the same for every city. Public holidays are not taken into ac
 | Depth | 500 levels |
 
 JSON with comments and JSON Lines are explained as mistakes, not converted. Mistakes are not corrected automatically.
+
+### Comb
+
+- Detection of the separator, the encoding and a title above the table, all of which can be changed.
+- Repair of broken accents, extra spaces, and empty rows and columns.
+- Removal of repeated rows, comparing the whole row or one column.
+- Dates unified in one format. When 03/04 may be March or April, Comb asks.
+- Columns can be left out, renamed and moved.
+- Every repair can be previewed and undone, and none is applied on its own.
+- Values are kept as text, so codes keep their leading zeros. When saving, cells that a spreadsheet would run as a formula are neutralised, unless the option is turned off.
+
+A stray quote does not swallow the rows that follow, as it does in many readers: it is kept as text and pointed out.
+
+| Item | Limit |
+| --- | --- |
+| File size | 25 MB |
+| Table on screen | 400,000 rows and 100 columns; the saved file has them all |
+
+Excel files are not supported, and single cells cannot be edited.
 
 ## Privacy and security
 

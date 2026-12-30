@@ -1,3 +1,4 @@
+import { writeCsv } from '@/lib/csv';
 import { textOf, type Json } from './parse';
 import { isPlain, joinPath, write } from './write';
 
@@ -50,10 +51,4 @@ const NUMBER = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
 /** Spreadsheets run a cell that starts like a formula. An apostrophe stops them. */
 export const isFormula = (cell: string) => /^[=+\-@\t\r]/.test(cell) && !NUMBER.test(cell);
 
-export function toCsv({ columns, rows }: Table, separator: string): string {
-  const cell = (text: string) => {
-    const safe = isFormula(text) ? `'${text}` : text;
-    return safe.includes(separator) || /["\r\n]|^\s|\s$/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
-  };
-  return [columns, ...rows].map((row) => row.map(cell).join(separator)).join('\r\n') + '\r\n';
-}
+export const toCsv = ({ columns, rows }: Table, separator: string) => writeCsv([columns, ...rows], separator, isFormula);

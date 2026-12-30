@@ -64,6 +64,7 @@ export const tools = {
       fr: 'Répare les fichiers CSV : doublons, colonnes, séparateurs et accents abîmés.',
     },
     accepts: ['csv'],
+    ready: true,
   },
   braces: {
     name: 'Braces',
