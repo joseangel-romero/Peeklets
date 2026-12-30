@@ -82,6 +82,9 @@ test('keeps the language from the home page to Diffalyze and back', async ({ pag
   await page.locator('#diffalyze .btn').click();
   await expect(page).toHaveURL(/\/es\/diffalyze\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  // Firefox writes an error for each font that is still arriving when the page changes.
+  await page.waitForLoadState('load');
+  await page.evaluate(() => document.fonts.ready.then(() => {}));
   await page.getByRole('link', { name: 'Peeklets' }).click();
   await expect(page).toHaveURL(/\/es\/$/);
 });

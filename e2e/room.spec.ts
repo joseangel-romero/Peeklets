@@ -62,7 +62,8 @@ test('holding the edge at the bottom of the window makes the tool taller than it
   await page.mouse.move(box.x + 200, box.y + 8);
   await page.mouse.down();
   await page.mouse.move(box.x + 200, 796, { steps: 4 });
-  await expect.poll(async () => (await tool(page)).height).toBeGreaterThan(before + 200);
+  // It grows a little with each frame, and a busy server draws few of them.
+  await expect.poll(async () => (await tool(page)).height, { timeout: 20_000 }).toBeGreaterThan(before + 200);
   await page.mouse.up();
   const after = (await tool(page)).height;
   await page.waitForTimeout(200);
