@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import { download } from '@/lib/files';
   import type { Lang } from '@/site/i18n';
   import { setMood, type Mood } from '@/site/mascots';
@@ -71,6 +71,8 @@
   $effect(() => {
     const value = text;
     if (!value) { doc = NOTHING; started = celebrating = false; return; }
+    // The example has already been read. Doing it again would unfold what was collapsed since.
+    if (untrack(() => doc.text) === value) return;
     // Waits for the keyboard to stop.
     const timer = setTimeout(() => check(value), 200);
     return () => clearTimeout(timer);

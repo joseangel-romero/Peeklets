@@ -63,6 +63,9 @@ test('unfolds the tree, also with the keyboard', async ({ page }) => {
   await expect(page.locator('.tree')).toContainText('Owl pin');
   await page.getByRole('button', { name: 'Collapse' }).click();
   await expect(page.locator('.tree')).not.toContainText('Owl pin');
+  // The example is not read again a moment later, which would unfold everything.
+  await page.waitForTimeout(400);
+  await expect(page.locator('.tree')).not.toContainText('Owl pin');
   await page.getByRole('button', { name: /items: .*3 items/ }).press('Enter');
   await page.getByRole('button', { name: /^2: / }).press('Enter');
   await expect(page.locator('.tree')).toContainText('Owl pin');
